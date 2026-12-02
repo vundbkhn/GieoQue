@@ -12,28 +12,33 @@
 :root{--gold:#ffdf83;--gold2:#f4ad32;--red:#a9000b;--deep:#65000a;--cream:#fff4d5}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#7c0008;color:#fff;font-family:Roboto,Arial,sans-serif}
 body{display:flex;justify-content:center;align-items:center}
-#app{position:relative;width:min(100vw,51.282vh);height:min(100dvh,195vw);max-height:100dvh;aspect-ratio:9/19.5;overflow:hidden;background:#a9000b;isolation:isolate}
-#app:before{content:"";position:absolute;inset:0;z-index:0;background:url('./tet-background.png') center center/100% 100% no-repeat;pointer-events:none}
-#app:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(70,0,0,.04),transparent 35%,rgba(94,0,0,.12));z-index:1}
-#app.shaking:before{animation:backdropShake .18s linear infinite}
-@keyframes backdropShake{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-3px,1px) rotate(-.35deg)}40%{transform:translate(3px,-2px) rotate(.35deg)}60%{transform:translate(-2px,2px) rotate(-.25deg)}80%{transform:translate(2px,-1px) rotate(.25deg)}100%{transform:translate(0,0) rotate(0)}}
+#app{position:relative;width:min(100vw,51.282vh);height:min(100dvh,195vw);max-height:100dvh;aspect-ratio:9/19.5;overflow:hidden;background:#a9000b url('./tet-background.png') center center/100% 100% no-repeat;isolation:isolate}
+#app:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(70,0,0,.04),transparent 35%,rgba(94,0,0,.12));z-index:0}
 .top-actions{position:absolute;z-index:5;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}
 .action-group{display:flex;gap:8px}
 .icon-btn{width:42px;height:42px;border:1px solid rgba(255,226,150,.85);border-radius:50%;background:linear-gradient(145deg,#c91a1c,#7e0008);color:#ffe7a5;box-shadow:0 3px 10px #5a000a66,inset 0 1px 2px #fff6;display:grid;place-items:center;font-size:19px;cursor:pointer}
 .icon-btn:active{transform:scale(.94)}
 .version-dot{position:absolute;right:-3px;top:-3px;width:9px;height:9px;background:#ffdb69;border-radius:50%;display:none;box-shadow:0 0 8px #fff}
-#risingStick{position:absolute;z-index:3;left:47%;top:47%;width:6%;height:17%;border:2px solid #ffe29a;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#9c260c,#f9c66b 28%,#ffe8a1 50%,#c65a17 78%,#8a1709);box-shadow:0 0 18px #fff0a4,0 0 35px #ffb52d;opacity:0;transform:translateY(45px);pointer-events:none}
-#risingStick:after{content:"◇";position:absolute;left:0;right:0;top:34%;text-align:center;color:#9a1b0a;font-size:clamp(13px,4vw,20px);font-weight:900}
-#risingStick.rise-now{animation:stickOut .8s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes stickOut{to{opacity:1;transform:translateY(-18px)}}
-#pot-hit{position:absolute;z-index:3;left:18%;width:64%;height:38%;bottom:13%;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+#pot-hit{position:absolute;z-index:4;left:12%;width:76%;height:43%;bottom:10%;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
 #pot-hit:focus-visible{outline:2px solid #ffe69b;border-radius:40%}
 #pot-hit:disabled{cursor:default}
 #hint{position:absolute;z-index:4;bottom:8.2%;left:8%;right:8%;text-align:center;color:#fff1c5;font-weight:800;font-size:clamp(13px,3.6vw,17px);text-shadow:0 2px 5px #79000a;pointer-events:none;letter-spacing:.3px}
 #hint span{display:inline-block;padding:8px 18px;border:1px solid #ffe7a0;border-radius:30px;background:linear-gradient(180deg,#c91a1cdd,#79000add);box-shadow:0 3px 10px #4b000966}
+.shaking{animation:shake .18s linear infinite}
 @keyframes shake{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-4px,1px) rotate(-2deg)}40%{transform:translate(4px,-2px) rotate(2deg)}60%{transform:translate(-3px,2px) rotate(-1.5deg)}80%{transform:translate(3px,-1px) rotate(1.5deg)}100%{transform:translate(0,0) rotate(0)}}
 .stick-rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{transform:translateY(55px) scale(.75);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+#fortune-art{position:absolute;z-index:3;left:12%;width:76%;height:43%;bottom:10%;overflow:visible;pointer-events:none;filter:drop-shadow(0 8px 8px #4b000080)}
+#pot-body{transform-box:fill-box;transform-origin:50% 82%}
+#fortune-art.is-shaking #pot-body{animation:potShake .16s linear infinite}
+#fortune-art.is-shaking .bamboo{animation:bambooWobble .22s ease-in-out infinite alternate}
+.bamboo{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes potShake{0%{transform:translateX(0) rotate(0)}25%{transform:translateX(-5px) rotate(-2deg)}50%{transform:translateX(5px) rotate(2deg)}75%{transform:translateX(-3px) rotate(-1deg)}100%{transform:translateX(0) rotate(0)}}
+@keyframes bambooWobble{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.bamboo.selected{animation:stickOut .9s cubic-bezier(.2,.8,.2,1) forwards!important}
+@keyframes stickOut{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-38px) rotate(9deg)}100%{transform:translateY(-105px) rotate(2deg)}}
+#fortune-art .rim-glow{animation:rimPulse 1.2s ease-in-out infinite alternate}
+@keyframes rimPulse{from{opacity:.55}to{opacity:1}}
 #fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .overlay{position:absolute;z-index:10;inset:0;background:#310006b8;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px}
 .overlay.show{display:flex}
@@ -66,6 +71,7 @@ textarea{min-height:65px;resize:vertical}
 <body>
 <main id="app" aria-label="Minigame Hái quẻ bình an">
   <canvas id="fireworks"></canvas>
+  <svg id="fortune-art" viewBox="0 0 360 330" role="img" aria-label="Ống đựng thẻ tre gieo quẻ"><defs><linearGradient id="wood" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffdb79"/><stop offset=".3" stop-color="#e99a2d"/><stop offset=".65" stop-color="#ffca61"/><stop offset="1" stop-color="#a94b12"/></linearGradient><linearGradient id="lacquer" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f53b25"/><stop offset=".5" stop-color="#b70b12"/><stop offset="1" stop-color="#69000a"/></linearGradient><linearGradient id="gold" x1="0" x2="1"><stop stop-color="#fff0a7"/><stop offset=".5" stop-color="#e9a52e"/><stop offset="1" stop-color="#fff0a7"/></linearGradient></defs><ellipse cx="180" cy="290" rx="145" ry="18" fill="#ffcb53" opacity=".3"/><g id="sticks"><g class="bamboo" transform="translate(72 150) rotate(-23)"><rect width="30" height="130" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 65l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(101 123) rotate(-15)"><rect width="30" height="151" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 75l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(132 107) rotate(-8)"><rect width="30" height="165" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 82l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(165 89) rotate(0)"><rect width="30" height="183" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 91l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(198 108) rotate(8)"><rect width="30" height="164" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 82l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(229 125) rotate(15)"><rect width="30" height="149" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 74l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(258 151) rotate(23)"><rect width="30" height="128" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 64l7 7-7 7-7-7z" fill="#c35a16"/></g></g><g id="pot-body"><path d="M62 190 Q180 220 298 190 L280 282 Q180 310 80 282Z" fill="url(#lacquer)" stroke="#f5c55a" stroke-width="5"/><path d="M68 204 Q180 231 292 204" fill="none" stroke="#ffdb79" stroke-width="4"/><path d="M55 185 Q180 215 305 185 L298 207 Q180 239 62 207Z" fill="url(#gold)" stroke="#a74a0d" stroke-width="4"/><path d="M48 278 Q180 310 312 278 L312 300 Q180 334 48 300Z" fill="url(#lacquer)" stroke="#f5c55a" stroke-width="5"/><path d="M130 236l50-31 50 31-50 31z" fill="#a6000a" stroke="#ffda75" stroke-width="4"/><text x="180" y="246" text-anchor="middle" fill="#ffe9a8" font-size="27" font-weight="900" font-family="Roboto,Arial">TẾT</text><ellipse class="rim-glow" cx="180" cy="190" rx="128" ry="23" fill="none" stroke="#fff0a4" stroke-width="4"/></g></svg>
   <div class="top-actions">
     <div class="action-group">
       <button class="icon-btn" id="musicBtn" aria-label="Bật hoặc tắt nhạc" title="Nhạc">♫</button>
@@ -73,7 +79,6 @@ textarea{min-height:65px;resize:vertical}
     </div>
     <button class="icon-btn" id="settingsBtn" aria-label="Cài đặt" title="Cài đặt">⚙<i class="version-dot" id="updateDot"></i></button>
   </div>
-  <div id="risingStick" class="rising-stick" aria-hidden="true"></div>
   <button id="pot-hit" aria-label="Chạm vào ống quẻ để gieo quẻ"></button>
   <div id="hint"><span>CHẠM VÀO ỐNG QUẺ ĐỂ GIEO QUẺ</span></div>
 
@@ -95,9 +100,10 @@ textarea{min-height:65px;resize:vertical}
     <section class="panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <button class="close" data-close="settingsOverlay" aria-label="Đóng">×</button>
       <h2 id="settingsTitle">⚙ CÀI ĐẶT MINIGAME</h2>
-      <p class="muted">Chỉnh nội dung và trọng số từng quẻ. Tỉ lệ sẽ được tự động quy đổi theo tổng trọng số.</p>
-      <div id="editCards"></div>
-      <div class="btn-row"><button class="gold-btn" id="saveSettings">LƯU THAY ĐỔI</button><button class="gold-btn" id="resetSettings">MẶC ĐỊNH</button></div>
+      <h2 style="font-size:17px">ÂM THANH & HIỆU ỨNG</h2>
+      <label class="field"><input id="musicSetting" type="checkbox" style="width:auto;margin-right:8px"> Bật nhạc nền Tết</label>
+      <label class="field"><input id="fireworksSetting" type="checkbox" style="width:auto;margin-right:8px"> Bật hiệu ứng pháo hoa</label>
+      <div class="btn-row"><button class="gold-btn" id="openAdmin">QUẢN LÝ QUẺ & TỈ LỆ 🔒</button></div>
       <hr style="border-color:#f4d17b55;margin:18px 0">
       <h2 style="font-size:17px">CẬP NHẬT & OFFLINE</h2>
       <p class="muted" id="updateStatus">Đang kiểm tra phiên bản…</p>
@@ -106,6 +112,8 @@ textarea{min-height:65px;resize:vertical}
     </section>
   </div>
 
+<div class="overlay" id="passcodeOverlay"><section class="panel" role="dialog" aria-modal="true"><button class="close" data-close="passcodeOverlay">×</button><h2>🔐 XÁC THỰC QUẢN TRỊ</h2><p class="muted">Nhập passcode để chỉnh nội dung quẻ và tỉ lệ.</p><label class="field" for="adminPass">Passcode</label><input id="adminPass" type="password" inputmode="numeric" maxlength="8" placeholder="Nhập passcode"><div class="btn-row"><button class="gold-btn" id="verifyPass">XÁC NHẬN</button></div><p class="muted" id="passError" style="text-align:center"></p></section></div>
+  <div class="overlay" id="adminOverlay"><section class="panel" role="dialog" aria-modal="true"><button class="close" data-close="adminOverlay">×</button><h2>🎋 QUẢN LÝ QUẺ & TỈ LỆ</h2><p class="muted">Thay đổi nội dung và trọng số. Tỉ lệ thực tế được chuẩn hoá theo tổng trọng số.</p><div id="editCards"></div><div class="btn-row"><button class="gold-btn" id="saveSettings">LƯU THAY ĐỔI</button><button class="gold-btn" id="resetSettings">MẶC ĐỊNH</button></div></section></div>
   <div class="overlay" id="historyOverlay">
     <section class="panel" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
       <button class="close" data-close="historyOverlay" aria-label="Đóng">×</button>
@@ -128,7 +136,7 @@ const $=id=>document.getElementById(id);
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 let cards=read('fortuneCards',defaults.map((x,i)=>({id:i+1,text:x[0],weight:x[1]})));
 let history=read('fortuneHistory',[]);
-let busy=false, audioCtx=null, musicOn=true, musicTimer=null, musicStep=0, activeOsc=[];
+let busy=false, audioCtx=null, musicOn=localStorage.getItem('musicOn')!=='false', musicTimer=null, musicStep=0, activeOsc=[];
 const app=$('app'), pot=$('pot-hit'), hint=$('hint');
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
 function open(id){$(id).classList.add('show')}
@@ -143,13 +151,19 @@ function setMusic(on){musicOn=on;$('musicBtn').textContent=on?'♫':'♪';$('mus
 $('musicBtn').addEventListener('click',()=>{setMusic(!musicOn);if(musicOn)toast('Đã bật nhạc nền')});
 function rattle(){for(let i=0;i<9;i++){tone(180+Math.random()*90,.07,'square',.012,i*.11);tone(320+Math.random()*80,.05,'triangle',.008,i*.11+.035)}}
 function revealSound(){[659,784,988,1175,1318].forEach((n,i)=>tone(n,.5,'sine',.035,i*.11));tone(392,1,'triangle',.02,.05)}
-function shakePot(){const bg=app;bg.classList.add('shaking');$('risingStick').classList.remove('rise-now');pot.disabled=true;hint.innerHTML='<span>ĐANG GIEO QUẺ… ✨</span>';rattle();setTimeout(()=>{bg.classList.remove('shaking');const c=weightedPick();showResult(c)},4000)}
-function showResult(c){$('risingStick').classList.remove('rise-now');void $('risingStick').offsetWidth;$('risingStick').classList.add('rise-now');revealSound();$('resultNumber').textContent='QUẺ '+String(c.id).padStart(2,'0');$('resultMessage').textContent=c.text;const card=$('resultCard');card.classList.remove('stick-rise');void card.offsetWidth;card.classList.add('stick-rise');history.unshift({id:c.id,text:c.text,at:new Date().toISOString()});history=history.slice(0,100);localStorage.setItem('fortuneHistory',JSON.stringify(history));launchFireworks();open('resultOverlay');pot.disabled=false;hint.innerHTML='<span>CHẠM VÀO ỐNG QUẺ ĐỂ GIEO QUẺ</span>';busy=false}
+function shakePot(){const art=$('fortune-art');art.classList.add('is-shaking');pot.disabled=true;hint.innerHTML='<span>ĐANG GIEO QUẺ… ✨</span>';rattle();setTimeout(()=>{art.classList.remove('is-shaking');const c=weightedPick();const sticks=[...document.querySelectorAll('.bamboo')];sticks.forEach(x=>x.classList.remove('selected'));sticks[Math.floor(Math.random()*sticks.length)].classList.add('selected');setTimeout(()=>showResult(c),850)},4000)}
+function showResult(c){revealSound();$('resultNumber').textContent='QUẺ '+String(c.id).padStart(2,'0');$('resultMessage').textContent=c.text;const card=$('resultCard');card.classList.remove('stick-rise');void card.offsetWidth;card.classList.add('stick-rise');history.unshift({id:c.id,text:c.text,at:new Date().toISOString()});history=history.slice(0,100);localStorage.setItem('fortuneHistory',JSON.stringify(history));launchFireworks();open('resultOverlay');pot.disabled=false;hint.innerHTML='<span>CHẠM VÀO ỐNG QUẺ ĐỂ GIEO QUẺ</span>';busy=false}
 pot.addEventListener('click',()=>{if(busy)return;busy=true;ensureAudio();if(musicOn)startMusic();shakePot()});
 $('againBtn').addEventListener('click',()=>{close('resultOverlay');if(!busy){busy=true;setTimeout(shakePot,180)}});
 $('settingsBtn').addEventListener('click',()=>{renderSettings();open('settingsOverlay')});
 $('historyBtn').addEventListener('click',()=>{renderHistory();open('historyOverlay')});
-function renderSettings(){const root=$('editCards');root.innerHTML='';cards.forEach((c,i)=>{const d=document.createElement('div');d.className='card-edit';d.innerHTML=`<div class="row-fields"><div><label class="field">Quẻ ${i+1} – Nội dung</label><textarea data-text="${i}"></textarea></div><div><label class="field">Trọng số (%)</label><input data-weight="${i}" type="number" min="0" max="100" step="1"></div></div>`;root.appendChild(d);d.querySelector('textarea').value=c.text;d.querySelector('input').value=c.weight})}
+let fireworksOn=localStorage.getItem('fireworksOn')!=='false';
+$('musicSetting').addEventListener('change',e=>{setMusic(e.target.checked);localStorage.setItem('musicOn',String(e.target.checked))});
+$('fireworksSetting').addEventListener('change',e=>{fireworksOn=e.target.checked;localStorage.setItem('fireworksOn',String(fireworksOn))});
+$('openAdmin').addEventListener('click',()=>{close('settingsOverlay');$('adminPass').value='';$('passError').textContent='';open('passcodeOverlay')});
+$('verifyPass').addEventListener('click',()=>{if($('adminPass').value==='1234'){close('passcodeOverlay');renderSettings();open('adminOverlay')}else{$('passError').textContent='Passcode không đúng. Vui lòng thử lại.'}});
+$('adminPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('verifyPass').click()});
+function renderSettings(){ $('musicSetting').checked=musicOn; $('fireworksSetting').checked=fireworksOn; const root=$('editCards');root.innerHTML='';cards.forEach((c,i)=>{const d=document.createElement('div');d.className='card-edit';d.innerHTML=`<div class="row-fields"><div><label class="field">Quẻ ${i+1} – Nội dung</label><textarea data-text="${i}"></textarea></div><div><label class="field">Trọng số (%)</label><input data-weight="${i}" type="number" min="0" max="100" step="1"></div></div>`;root.appendChild(d);d.querySelector('textarea').value=c.text;d.querySelector('input').value=c.weight})}
 $('saveSettings').addEventListener('click',()=>{const next=cards.map((c,i)=>({id:i+1,text:$(`[data-text="${i}"]`).value.trim()||`Nội dung ${String.fromCharCode(64+i+1)}`,weight:Math.max(0,Number($(`[data-weight="${i}"]`).value)||0)}));if(next.reduce((s,c)=>s+c.weight,0)<=0){toast('Tổng trọng số phải lớn hơn 0');return}cards=next;localStorage.setItem('fortuneCards',JSON.stringify(cards));toast('Đã lưu nội dung và tỉ lệ quẻ')});
 $('resetSettings').addEventListener('click',()=>{if(!confirm('Khôi phục 8 quẻ mặc định?'))return;cards=defaults.map((x,i)=>({id:i+1,text:x[0],weight:x[1]}));localStorage.setItem('fortuneCards',JSON.stringify(cards));renderSettings();toast('Đã khôi phục mặc định')});
 function renderHistory(){const root=$('historyList');root.innerHTML='';if(!history.length){root.innerHTML='<div class="empty">Bạn chưa gieo quẻ nào.<br>Hãy chạm vào ống quẻ để bắt đầu nhé!</div>';return}history.forEach(h=>{const d=document.createElement('div');d.className='history-item';const date=new Date(h.at);d.innerHTML=`<div><b>Quẻ ${String(h.id).padStart(2,'0')}</b><div>${escapeHTML(h.text)}</div></div><small>${date.toLocaleDateString('vi-VN')}<br>${date.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</small>`;root.appendChild(d)})}
@@ -159,7 +173,7 @@ $('clearHistory').addEventListener('click',()=>{if(!confirm('Xoá toàn bộ l�
 const canvas=$('fireworks'),ctx=canvas.getContext('2d');let particles=[],raf=0;
 function resize(){const r=app.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
 window.addEventListener('resize',resize);resize();
-function launchFireworks(){const w=app.clientWidth,h=app.clientHeight;for(let k=0;k<4;k++){const x=w*(.18+Math.random()*.64),y=h*(.15+Math.random()*.45),count=34;for(let i=0;i<count;i++){const a=Math.PI*2*i/count,v=1.1+Math.random()*2.5;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*20,max:75,size:1.2+Math.random()*2,hue:35+Math.random()*20})}}if(!raf)animateFireworks()}
+function launchFireworks(){if(!fireworksOn)return;const w=app.clientWidth,h=app.clientHeight;for(let k=0;k<4;k++){const x=w*(.18+Math.random()*.64),y=h*(.15+Math.random()*.45),count=34;for(let i=0;i<count;i++){const a=Math.PI*2*i/count,v=1.1+Math.random()*2.5;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*20,max:75,size:1.2+Math.random()*2,hue:35+Math.random()*20})}}if(!raf)animateFireworks()}
 function animateFireworks(){ctx.clearRect(0,0,app.clientWidth,app.clientHeight);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue},100%,${58+Math.random()*20}%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(particles.length)raf=requestAnimationFrame(animateFireworks);else{cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,canvas.width,canvas.height)}}
 async function checkUpdate(){const status=$('updateStatus');status.textContent=navigator.onLine?'Đang kiểm tra phiên bản mới…':'Đang offline · sẽ kiểm tra khi có mạng';if(!('serviceWorker'in navigator)){status.textContent='Trình duyệt không hỗ trợ cập nhật offline.';return}try{const reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.update();status.textContent=reg.waiting?'Có bản cập nhật mới · tải lại trang để áp dụng.': 'Bạn đang dùng phiên bản mới nhất ('+VERSION+').';$('updateDot').style.display=reg.waiting?'block':'none'}else status.textContent='Service worker chưa được đăng ký.'}catch(e){status.textContent='Chưa thể kiểm tra cập nhật. Vui lòng thử lại khi có mạng.'}}
 $('checkUpdate').addEventListener('click',checkUpdate);

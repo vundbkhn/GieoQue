@@ -1,4 +1,4 @@
-const CACHE_NAME='hai-que-binh-an-v1.0.0';
+const CACHE_NAME='hai-que-binh-an-v1.1.0';
 const CORE=['./','./index.html','./manifest.json','./tet-background.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
