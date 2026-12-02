@@ -1,0 +1,11 @@
+{
+  "name": "Hái Quẻ Bình An – Đón Ngàn Lộc Tết",
+  "short_name": "Hái Quẻ Tết",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#a9000b",
+  "theme_color": "#a9000b",
+  "icons": []
+}

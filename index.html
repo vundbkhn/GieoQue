@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a9000b">
+<meta name="description" content="Minigame Hái quẻ bình an – Đón ngàn lộc Tết">
+<link rel="manifest" href="./manifest.json">
+<title>Hái Quẻ Bình An – Đón Ngàn Lộc Tết</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&display=swap');
+:root{--gold:#ffdf83;--gold2:#f4ad32;--red:#a9000b;--deep:#65000a;--cream:#fff4d5}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#7c0008;color:#fff;font-family:Roboto,Arial,sans-serif}
+body{display:flex;justify-content:center;align-items:center}
+#app{position:relative;width:min(100vw,51.282vh);height:min(100dvh,195vw);max-height:100dvh;aspect-ratio:9/19.5;overflow:hidden;background:#a9000b;isolation:isolate}
+#app:before{content:"";position:absolute;inset:0;z-index:0;background:url('./tet-background.png') center center/100% 100% no-repeat;pointer-events:none}
+#app:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(70,0,0,.04),transparent 35%,rgba(94,0,0,.12));z-index:1}
+#app.shaking:before{animation:backdropShake .18s linear infinite}
+@keyframes backdropShake{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-3px,1px) rotate(-.35deg)}40%{transform:translate(3px,-2px) rotate(.35deg)}60%{transform:translate(-2px,2px) rotate(-.25deg)}80%{transform:translate(2px,-1px) rotate(.25deg)}100%{transform:translate(0,0) rotate(0)}}
+.top-actions{position:absolute;z-index:5;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}
+.action-group{display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;border:1px solid rgba(255,226,150,.85);border-radius:50%;background:linear-gradient(145deg,#c91a1c,#7e0008);color:#ffe7a5;box-shadow:0 3px 10px #5a000a66,inset 0 1px 2px #fff6;display:grid;place-items:center;font-size:19px;cursor:pointer}
+.icon-btn:active{transform:scale(.94)}
+.version-dot{position:absolute;right:-3px;top:-3px;width:9px;height:9px;background:#ffdb69;border-radius:50%;display:none;box-shadow:0 0 8px #fff}
+#risingStick{position:absolute;z-index:3;left:47%;top:47%;width:6%;height:17%;border:2px solid #ffe29a;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#9c260c,#f9c66b 28%,#ffe8a1 50%,#c65a17 78%,#8a1709);box-shadow:0 0 18px #fff0a4,0 0 35px #ffb52d;opacity:0;transform:translateY(45px);pointer-events:none}
+#risingStick:after{content:"◇";position:absolute;left:0;right:0;top:34%;text-align:center;color:#9a1b0a;font-size:clamp(13px,4vw,20px);font-weight:900}
+#risingStick.rise-now{animation:stickOut .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes stickOut{to{opacity:1;transform:translateY(-18px)}}
+#pot-hit{position:absolute;z-index:3;left:18%;width:64%;height:38%;bottom:13%;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+#pot-hit:focus-visible{outline:2px solid #ffe69b;border-radius:40%}
+#pot-hit:disabled{cursor:default}
+#hint{position:absolute;z-index:4;bottom:8.2%;left:8%;right:8%;text-align:center;color:#fff1c5;font-weight:800;font-size:clamp(13px,3.6vw,17px);text-shadow:0 2px 5px #79000a;pointer-events:none;letter-spacing:.3px}
+#hint span{display:inline-block;padding:8px 18px;border:1px solid #ffe7a0;border-radius:30px;background:linear-gradient(180deg,#c91a1cdd,#79000add);box-shadow:0 3px 10px #4b000966}
+@keyframes shake{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-4px,1px) rotate(-2deg)}40%{transform:translate(4px,-2px) rotate(2deg)}60%{transform:translate(-3px,2px) rotate(-1.5deg)}80%{transform:translate(3px,-1px) rotate(1.5deg)}100%{transform:translate(0,0) rotate(0)}}
+.stick-rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(55px) scale(.75);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.overlay{position:absolute;z-index:10;inset:0;background:#310006b8;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.show{display:flex}
+.panel{width:100%;max-height:88%;overflow:auto;border:2px solid #f9d477;border-radius:20px;background:linear-gradient(155deg,#bd171a,#760009 72%);box-shadow:0 15px 45px #300006aa,inset 0 0 0 4px #f4bd5140;padding:20px 17px;color:#fff5d9}
+.panel h2{margin:0 0 14px;text-align:center;color:#ffe29a;font-size:23px;font-weight:900;text-shadow:0 2px 3px #5a0000}
+.panel p{line-height:1.5}
+.close{float:right;border:0;background:transparent;color:#ffe6a2;font-size:25px;cursor:pointer}
+.result-card{position:relative;text-align:center;border:2px solid #f8d77f;border-radius:15px;background:linear-gradient(180deg,#fff1c9,#f8d987);color:#8a120c;padding:22px 16px;margin-top:8px;box-shadow:inset 0 0 0 4px #fff8}
+.result-card:before,.result-card:after{content:"✿";position:absolute;color:#c5251d;font-size:22px;top:8px}.result-card:before{left:10px}.result-card:after{right:10px}
+.result-card .small{font-size:12px;font-weight:800;letter-spacing:2px}
+.result-card .number{font-size:30px;font-weight:900;margin:8px 0}
+.result-card .message{font-size:19px;font-weight:800;line-height:1.4;min-height:54px}
+.gold-btn{border:1px solid #fff0ae;border-radius:28px;background:linear-gradient(180deg,#ffe9a4,#e6a52f);color:#7d0908;font-size:15px;font-weight:900;padding:12px 22px;box-shadow:0 3px 0 #9d4c0a;cursor:pointer}
+.btn-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.field{display:block;margin:12px 0 5px;font-size:13px;font-weight:700;color:#ffe5a4}
+input,textarea{width:100%;border:1px solid #f1c66b;border-radius:9px;background:#fff8e7;color:#6d0808;padding:10px;font:500 14px Roboto,Arial}
+textarea{min-height:65px;resize:vertical}
+.card-edit{border:1px solid #f5ce7a66;border-radius:12px;padding:10px;margin:10px 0;background:#69000955}
+.row-fields{display:grid;grid-template-columns:1fr 76px;gap:8px;align-items:end}
+.row-fields input{min-width:0}
+.muted{font-size:12px;color:#ffe7b4;opacity:.9}
+.history-item{padding:11px 4px;border-bottom:1px solid #f5d17c55;display:flex;justify-content:space-between;gap:10px}
+.history-item b{color:#ffe29a}
+.empty{text-align:center;color:#ffe6b3;padding:25px 5px}
+#toast{position:absolute;z-index:20;bottom:3%;left:10%;right:10%;text-align:center;background:#5d0009eF;border:1px solid #f4d17b;border-radius:20px;padding:10px;color:#ffe8b0;font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.show{opacity:1}
+@media(min-width:600px){#app{border-left:1px solid #f2c45d;border-right:1px solid #f2c45d}}
+</style>
+</head>
+<body>
+<main id="app" aria-label="Minigame Hái quẻ bình an">
+  <canvas id="fireworks"></canvas>
+  <div class="top-actions">
+    <div class="action-group">
+      <button class="icon-btn" id="musicBtn" aria-label="Bật hoặc tắt nhạc" title="Nhạc">♫</button>
+      <button class="icon-btn" id="historyBtn" aria-label="Lịch sử" title="Lịch sử">◷</button>
+    </div>
+    <button class="icon-btn" id="settingsBtn" aria-label="Cài đặt" title="Cài đặt">⚙<i class="version-dot" id="updateDot"></i></button>
+  </div>
+  <div id="risingStick" class="rising-stick" aria-hidden="true"></div>
+  <button id="pot-hit" aria-label="Chạm vào ống quẻ để gieo quẻ"></button>
+  <div id="hint"><span>CHẠM VÀO ỐNG QUẺ ĐỂ GIEO QUẺ</span></div>
+
+  <div class="overlay" id="resultOverlay">
+    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <button class="close" data-close="resultOverlay" aria-label="Đóng">×</button>
+      <h2 id="resultTitle">🌸 QUẺ ĐẦU NĂM 🌸</h2>
+      <div class="result-card stick-rise" id="resultCard">
+        <div class="small">HÁI QUẺ BÌNH AN</div>
+        <div class="number" id="resultNumber">QUẺ 01</div>
+        <div class="message" id="resultMessage">Nội dung quẻ</div>
+        <div class="small" style="margin-top:14px">CHÚC BẠN NĂM MỚI AN KHANG</div>
+      </div>
+      <div class="btn-row"><button class="gold-btn" id="againBtn">GIEO QUẺ TIẾP</button><button class="gold-btn" data-close="resultOverlay">ĐÓNG</button></div>
+    </section>
+  </div>
+
+  <div class="overlay" id="settingsOverlay">
+    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="close" data-close="settingsOverlay" aria-label="Đóng">×</button>
+      <h2 id="settingsTitle">⚙ CÀI ĐẶT MINIGAME</h2>
+      <p class="muted">Chỉnh nội dung và trọng số từng quẻ. Tỉ lệ sẽ được tự động quy đổi theo tổng trọng số.</p>
+      <div id="editCards"></div>
+      <div class="btn-row"><button class="gold-btn" id="saveSettings">LƯU THAY ĐỔI</button><button class="gold-btn" id="resetSettings">MẶC ĐỊNH</button></div>
+      <hr style="border-color:#f4d17b55;margin:18px 0">
+      <h2 style="font-size:17px">CẬP NHẬT & OFFLINE</h2>
+      <p class="muted" id="updateStatus">Đang kiểm tra phiên bản…</p>
+      <p class="muted">Phiên bản <b id="versionText">1.0.0</b> · Có thể cài lên màn hình chính và chơi offline sau lần tải đầu tiên.</p>
+      <div class="btn-row"><button class="gold-btn" id="checkUpdate">KIỂM TRA CẬP NHẬT</button></div>
+    </section>
+  </div>
+
+  <div class="overlay" id="historyOverlay">
+    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+      <button class="close" data-close="historyOverlay" aria-label="Đóng">×</button>
+      <h2 id="historyTitle">📜 LỊCH SỬ GIEO QUẺ</h2>
+      <div id="historyList"></div>
+      <div class="btn-row"><button class="gold-btn" id="clearHistory">XOÁ LỊCH SỬ</button><button class="gold-btn" data-close="historyOverlay">ĐÓNG</button></div>
+    </section>
+  </div>
+  <div id="toast"></div>
+</main>
+<script>
+(() => {
+'use strict';
+const VERSION='1.0.0';
+const defaults=[
+ ['Nội dung A',20],['Nội dung B',10],['Nội dung C',10],['Nội dung D',10],
+ ['Nội dung E',10],['Nội dung F',10],['Nội dung G',10],['Nội dung H',10]
+];
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+let cards=read('fortuneCards',defaults.map((x,i)=>({id:i+1,text:x[0],weight:x[1]})));
+let history=read('fortuneHistory',[]);
+let busy=false, audioCtx=null, musicOn=true, musicTimer=null, musicStep=0, activeOsc=[];
+const app=$('app'), pot=$('pot-hit'), hint=$('hint');
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function open(id){$(id).classList.add('show')}
+function close(id){$(id).classList.remove('show')}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>close(b.dataset.close)));
+function weightedPick(){let total=cards.reduce((s,c)=>s+Math.max(0,Number(c.weight)||0),0);if(total<=0)return cards[0];let r=Math.random()*total;for(const c of cards){r-=Math.max(0,Number(c.weight)||0);if(r<0)return c}return cards[cards.length-1]}
+function ensureAudio(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC()}if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function tone(freq,duration=.2,type='sine',volume=.035,delay=0){const ctx=ensureAudio();if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,ctx.currentTime+delay);g.gain.setValueAtTime(.0001,ctx.currentTime+delay);g.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+delay+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+delay+duration);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+duration+.04)}
+function startMusic(){ensureAudio();if(!audioCtx||!musicOn||musicTimer)return;const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];musicStep=0;musicTimer=setInterval(()=>{if(!musicOn)return;const n=notes[musicStep++%notes.length];tone(n,.65,'sine',.012);if(musicStep%4===1)tone(n/2,.85,'triangle',.009,.02);if(musicStep%8===0)tone(n*1.5,.35,'sine',.006,.08)},460)}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
+function setMusic(on){musicOn=on;$('musicBtn').textContent=on?'♫':'♪';$('musicBtn').style.opacity=on?'1':'.55';if(on)startMusic();else stopMusic()}
+$('musicBtn').addEventListener('click',()=>{setMusic(!musicOn);if(musicOn)toast('Đã bật nhạc nền')});
+function rattle(){for(let i=0;i<9;i++){tone(180+Math.random()*90,.07,'square',.012,i*.11);tone(320+Math.random()*80,.05,'triangle',.008,i*.11+.035)}}
+function revealSound(){[659,784,988,1175,1318].forEach((n,i)=>tone(n,.5,'sine',.035,i*.11));tone(392,1,'triangle',.02,.05)}
+function shakePot(){const bg=app;bg.classList.add('shaking');$('risingStick').classList.remove('rise-now');pot.disabled=true;hint.innerHTML='<span>ĐANG GIEO QUẺ… ✨</span>';rattle();setTimeout(()=>{bg.classList.remove('shaking');const c=weightedPick();showResult(c)},4000)}
+function showResult(c){$('risingStick').classList.remove('rise-now');void $('risingStick').offsetWidth;$('risingStick').classList.add('rise-now');revealSound();$('resultNumber').textContent='QUẺ '+String(c.id).padStart(2,'0');$('resultMessage').textContent=c.text;const card=$('resultCard');card.classList.remove('stick-rise');void card.offsetWidth;card.classList.add('stick-rise');history.unshift({id:c.id,text:c.text,at:new Date().toISOString()});history=history.slice(0,100);localStorage.setItem('fortuneHistory',JSON.stringify(history));launchFireworks();open('resultOverlay');pot.disabled=false;hint.innerHTML='<span>CHẠM VÀO ỐNG QUẺ ĐỂ GIEO QUẺ</span>';busy=false}
+pot.addEventListener('click',()=>{if(busy)return;busy=true;ensureAudio();if(musicOn)startMusic();shakePot()});
+$('againBtn').addEventListener('click',()=>{close('resultOverlay');if(!busy){busy=true;setTimeout(shakePot,180)}});
+$('settingsBtn').addEventListener('click',()=>{renderSettings();open('settingsOverlay')});
+$('historyBtn').addEventListener('click',()=>{renderHistory();open('historyOverlay')});
+function renderSettings(){const root=$('editCards');root.innerHTML='';cards.forEach((c,i)=>{const d=document.createElement('div');d.className='card-edit';d.innerHTML=`<div class="row-fields"><div><label class="field">Quẻ ${i+1} – Nội dung</label><textarea data-text="${i}"></textarea></div><div><label class="field">Trọng số (%)</label><input data-weight="${i}" type="number" min="0" max="100" step="1"></div></div>`;root.appendChild(d);d.querySelector('textarea').value=c.text;d.querySelector('input').value=c.weight})}
+$('saveSettings').addEventListener('click',()=>{const next=cards.map((c,i)=>({id:i+1,text:$(`[data-text="${i}"]`).value.trim()||`Nội dung ${String.fromCharCode(64+i+1)}`,weight:Math.max(0,Number($(`[data-weight="${i}"]`).value)||0)}));if(next.reduce((s,c)=>s+c.weight,0)<=0){toast('Tổng trọng số phải lớn hơn 0');return}cards=next;localStorage.setItem('fortuneCards',JSON.stringify(cards));toast('Đã lưu nội dung và tỉ lệ quẻ')});
+$('resetSettings').addEventListener('click',()=>{if(!confirm('Khôi phục 8 quẻ mặc định?'))return;cards=defaults.map((x,i)=>({id:i+1,text:x[0],weight:x[1]}));localStorage.setItem('fortuneCards',JSON.stringify(cards));renderSettings();toast('Đã khôi phục mặc định')});
+function renderHistory(){const root=$('historyList');root.innerHTML='';if(!history.length){root.innerHTML='<div class="empty">Bạn chưa gieo quẻ nào.<br>Hãy chạm vào ống quẻ để bắt đầu nhé!</div>';return}history.forEach(h=>{const d=document.createElement('div');d.className='history-item';const date=new Date(h.at);d.innerHTML=`<div><b>Quẻ ${String(h.id).padStart(2,'0')}</b><div>${escapeHTML(h.text)}</div></div><small>${date.toLocaleDateString('vi-VN')}<br>${date.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</small>`;root.appendChild(d)})}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('clearHistory').addEventListener('click',()=>{if(!confirm('Xoá toàn bộ lịch sử gieo quẻ?'))return;history=[];localStorage.setItem('fortuneHistory','[]');renderHistory()});
+// Fireworks canvas
+const canvas=$('fireworks'),ctx=canvas.getContext('2d');let particles=[],raf=0;
+function resize(){const r=app.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+window.addEventListener('resize',resize);resize();
+function launchFireworks(){const w=app.clientWidth,h=app.clientHeight;for(let k=0;k<4;k++){const x=w*(.18+Math.random()*.64),y=h*(.15+Math.random()*.45),count=34;for(let i=0;i<count;i++){const a=Math.PI*2*i/count,v=1.1+Math.random()*2.5;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*20,max:75,size:1.2+Math.random()*2,hue:35+Math.random()*20})}}if(!raf)animateFireworks()}
+function animateFireworks(){ctx.clearRect(0,0,app.clientWidth,app.clientHeight);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue},100%,${58+Math.random()*20}%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(particles.length)raf=requestAnimationFrame(animateFireworks);else{cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,canvas.width,canvas.height)}}
+async function checkUpdate(){const status=$('updateStatus');status.textContent=navigator.onLine?'Đang kiểm tra phiên bản mới…':'Đang offline · sẽ kiểm tra khi có mạng';if(!('serviceWorker'in navigator)){status.textContent='Trình duyệt không hỗ trợ cập nhật offline.';return}try{const reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.update();status.textContent=reg.waiting?'Có bản cập nhật mới · tải lại trang để áp dụng.': 'Bạn đang dùng phiên bản mới nhất ('+VERSION+').';$('updateDot').style.display=reg.waiting?'block':'none'}else status.textContent='Service worker chưa được đăng ký.'}catch(e){status.textContent='Chưa thể kiểm tra cập nhật. Vui lòng thử lại khi có mạng.'}}
+$('checkUpdate').addEventListener('click',checkUpdate);
+$('versionText').textContent=VERSION;
+if('serviceWorker'in navigator && location.protocol!=='file:'){window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js');reg.addEventListener('updatefound',()=>{const w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){$('updateDot').style.display='block';$('updateStatus').textContent='Có phiên bản mới. Đóng/mở lại trang để cập nhật.'}})});checkUpdate()}catch(e){$('updateStatus').textContent='Không đăng ký được chế độ offline: '+e.message}})}
+window.addEventListener('online',checkUpdate);
+// Browsers may block autoplay until first user gesture; retry on first touch.
+window.addEventListener('load',()=>{if(musicOn){startMusic();setTimeout(()=>{if(!audioCtx||audioCtx.state==='suspended')$('musicBtn').style.opacity='.65'},500)}});
+['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{if(musicOn)startMusic()},{once:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic();else if(musicOn)startMusic()});
+})();
+</script>
+</body>
+</html>
