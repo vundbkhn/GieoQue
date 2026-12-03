@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'hai-que-binh-an-v1.3.5';
+const CACHE_VERSION = 'hai-que-binh-an-v1.3.6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -27,6 +27,9 @@ self.addEventListener('install', (event) => {
         fetch(new Request(asset, { cache: 'reload' })).then((res) => {
           if (!res || !res.ok) throw new Error('precache failed: ' + asset);
           return cache.put(asset, res);
+        }).catch((err) => {
+          // Chi index.html la bat buoc; thieu tai nguyen khac (nhac, anh...) khong duoc chan viec cai SW
+          if (asset === './index.html' || asset === './') throw err;
         })
       ))
     ).then(() => self.skipWaiting())

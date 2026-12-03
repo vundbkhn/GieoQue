@@ -1,5 +1,5 @@
 {
-  "version": "1.3.5",
+  "version": "1.3.6",
   "releaseDate": "2026-12-03",
-  "description": "Fix triet de nen tran full man hinh iOS PWA (100lvh/object-fit cover) va mo khoa am thanh Web Audio API ngay cu cham dau tien"
+  "description": "Fix nhac nen khong phat tren iPhone (audioSession playback, bo qua cong tac im lang), tang am luong nhac, sua race khi giai ma bgm, sw.js khong con that bai khi thieu 1 tai nguyen"
 }

@@ -31,3 +31,11 @@ Trò chơi gieo quẻ đầu năm thiết kế tối ưu để tải lên GitHub
 - Tìm kiếm cần **YouTube Data API v3 key** (miễn phí, tạo ở Google Cloud). Dán vào mục *Khóa API YouTube*; nên giới hạn khóa theo tên miền GitHub Pages.
 - Không có khóa vẫn thêm được bài bằng cách **dán link YouTube**.
 - Tick các bài muốn dùng, game phát lần lượt và lặp lại. Không có mạng hoặc bài không phát được thì tự quay về nhạc mặc định.
+
+
+## GHI CHÚ PHIÊN BẢN 1.3.6
+
+- Sửa nhạc nền/âm thanh không phát trên iPhone khi bật công tắc im lặng (audioSession `playback`).
+- Tăng âm lượng nhạc nền (0.55 → 0.9) và âm lượng nhạc dự phòng.
+- Sửa lỗi giải mã `bgm.mp3` bị đánh dấu hỏng nhầm khi ẩn/hiện lại ứng dụng.
+- `sw.js` không còn thất bại toàn bộ khi thiếu một tệp phụ; chỉ `index.html` là bắt buộc.
