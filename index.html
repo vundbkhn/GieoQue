@@ -1,190 +1,2371 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#a9000b">
-<meta name="description" content="Minigame Hái quẻ bình an – Đón ngàn lộc Tết">
-<link rel="manifest" href="./manifest.json">
-<title>Hái Quẻ Bình An – Đón Ngàn Lộc Tết</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&display=swap');
-:root{--gold:#ffdf83;--gold2:#f4ad32;--red:#a9000b;--deep:#65000a;--cream:#fff4d5}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#7c0008;color:#fff;font-family:Roboto,Arial,sans-serif}
-body{display:flex;justify-content:center;align-items:center}
-#app{position:relative;width:min(100vw,51.282vh);height:min(100dvh,195vw);max-height:100dvh;aspect-ratio:9/19.5;overflow:hidden;background:#a9000b url('./tet-background.png') center center/100% 100% no-repeat;isolation:isolate}
-#app:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(70,0,0,.04),transparent 35%,rgba(94,0,0,.12));z-index:0}
-.top-actions{position:absolute;z-index:5;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}
-.action-group{display:flex;gap:8px}
-.icon-btn{width:42px;height:42px;border:1px solid rgba(255,226,150,.85);border-radius:50%;background:linear-gradient(145deg,#c91a1c,#7e0008);color:#ffe7a5;box-shadow:0 3px 10px #5a000a66,inset 0 1px 2px #fff6;display:grid;place-items:center;font-size:19px;cursor:pointer}
-.icon-btn:active{transform:scale(.94)}
-.version-dot{position:absolute;right:-3px;top:-3px;width:9px;height:9px;background:#ffdb69;border-radius:50%;display:none;box-shadow:0 0 8px #fff}
-#pot-hit{position:absolute;z-index:4;left:12%;width:76%;height:43%;bottom:10%;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
-#pot-hit:focus-visible{outline:2px solid #ffe69b;border-radius:40%}
-#pot-hit:disabled{cursor:default}
-#hint{position:absolute;z-index:4;bottom:8.2%;left:8%;right:8%;text-align:center;color:#fff1c5;font-weight:800;font-size:clamp(13px,3.6vw,17px);text-shadow:0 2px 5px #79000a;pointer-events:none;letter-spacing:.3px}
-#hint span{display:inline-block;padding:8px 18px;border:1px solid #ffe7a0;border-radius:30px;background:linear-gradient(180deg,#c91a1cdd,#79000add);box-shadow:0 3px 10px #4b000966}
-.shaking{animation:shake .18s linear infinite}
-@keyframes shake{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-4px,1px) rotate(-2deg)}40%{transform:translate(4px,-2px) rotate(2deg)}60%{transform:translate(-3px,2px) rotate(-1.5deg)}80%{transform:translate(3px,-1px) rotate(1.5deg)}100%{transform:translate(0,0) rotate(0)}}
-.stick-rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{transform:translateY(55px) scale(.75);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
-#fortune-art{position:absolute;z-index:3;left:12%;width:76%;height:43%;bottom:10%;overflow:visible;pointer-events:none;filter:drop-shadow(0 8px 8px #4b000080)}
-#pot-body{transform-box:fill-box;transform-origin:50% 82%}
-#fortune-art.is-shaking #pot-body{animation:potShake .16s linear infinite}
-#fortune-art.is-shaking .bamboo{animation:bambooWobble .22s ease-in-out infinite alternate}
-.bamboo{transform-box:fill-box;transform-origin:50% 100%}
-@keyframes potShake{0%{transform:translateX(0) rotate(0)}25%{transform:translateX(-5px) rotate(-2deg)}50%{transform:translateX(5px) rotate(2deg)}75%{transform:translateX(-3px) rotate(-1deg)}100%{transform:translateX(0) rotate(0)}}
-@keyframes bambooWobble{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
-.bamboo.selected{animation:stickOut .9s cubic-bezier(.2,.8,.2,1) forwards!important}
-@keyframes stickOut{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-38px) rotate(9deg)}100%{transform:translateY(-105px) rotate(2deg)}}
-#fortune-art .rim-glow{animation:rimPulse 1.2s ease-in-out infinite alternate}
-@keyframes rimPulse{from{opacity:.55}to{opacity:1}}
-#fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.overlay{position:absolute;z-index:10;inset:0;background:#310006b8;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px}
-.overlay.show{display:flex}
-.panel{width:100%;max-height:88%;overflow:auto;border:2px solid #f9d477;border-radius:20px;background:linear-gradient(155deg,#bd171a,#760009 72%);box-shadow:0 15px 45px #300006aa,inset 0 0 0 4px #f4bd5140;padding:20px 17px;color:#fff5d9}
-.panel h2{margin:0 0 14px;text-align:center;color:#ffe29a;font-size:23px;font-weight:900;text-shadow:0 2px 3px #5a0000}
-.panel p{line-height:1.5}
-.close{float:right;border:0;background:transparent;color:#ffe6a2;font-size:25px;cursor:pointer}
-.result-card{position:relative;text-align:center;border:2px solid #f8d77f;border-radius:15px;background:linear-gradient(180deg,#fff1c9,#f8d987);color:#8a120c;padding:22px 16px;margin-top:8px;box-shadow:inset 0 0 0 4px #fff8}
-.result-card:before,.result-card:after{content:"✿";position:absolute;color:#c5251d;font-size:22px;top:8px}.result-card:before{left:10px}.result-card:after{right:10px}
-.result-card .small{font-size:12px;font-weight:800;letter-spacing:2px}
-.result-card .number{font-size:30px;font-weight:900;margin:8px 0}
-.result-card .message{font-size:19px;font-weight:800;line-height:1.4;min-height:54px}
-.gold-btn{border:1px solid #fff0ae;border-radius:28px;background:linear-gradient(180deg,#ffe9a4,#e6a52f);color:#7d0908;font-size:15px;font-weight:900;padding:12px 22px;box-shadow:0 3px 0 #9d4c0a;cursor:pointer}
-.btn-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
-.field{display:block;margin:12px 0 5px;font-size:13px;font-weight:700;color:#ffe5a4}
-input,textarea{width:100%;border:1px solid #f1c66b;border-radius:9px;background:#fff8e7;color:#6d0808;padding:10px;font:500 14px Roboto,Arial}
-textarea{min-height:65px;resize:vertical}
-.card-edit{border:1px solid #f5ce7a66;border-radius:12px;padding:10px;margin:10px 0;background:#69000955}
-.row-fields{display:grid;grid-template-columns:1fr 76px;gap:8px;align-items:end}
-.row-fields input{min-width:0}
-.muted{font-size:12px;color:#ffe7b4;opacity:.9}
-.history-item{padding:11px 4px;border-bottom:1px solid #f5d17c55;display:flex;justify-content:space-between;gap:10px}
-.history-item b{color:#ffe29a}
-.empty{text-align:center;color:#ffe6b3;padding:25px 5px}
-#toast{position:absolute;z-index:20;bottom:3%;left:10%;right:10%;text-align:center;background:#5d0009eF;border:1px solid #f4d17b;border-radius:20px;padding:10px;color:#ffe8b0;font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none}
-#toast.show{opacity:1}
-@media(min-width:600px){#app{border-left:1px solid #f2c45d;border-right:1px solid #f2c45d}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#9b0707" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Hái Quẻ Bình An - Đón Ngàn Lộc Tết</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson-dark: #5c0404;
+      --crimson-main: #8f0b0b;
+      --crimson-bright: #b91414;
+      --gold-light: #fff0b8;
+      --gold-main: #ffd369;
+      --gold-deep: #d48817;
+      --cream-bg: #fff8e7;
+      --text-dark: #4a0e0e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #6b0303;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Main portrait stage preserving exact 852x1846 artwork proportions */
+    .game-stage {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #9e0b0b;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 541px) {
+      .game-stage {
+        width: auto;
+        height: 100dvh;
+        aspect-ratio: 852 / 1846;
+        max-width: 100vw;
+      }
+    }
+
+    /* Static locked background layer - zero movement, zero filter, zero scaling */
+    .bg-static-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('./bg.png');
+      background-position: center top;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      z-index: 1;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+
+    @media (max-width: 540px) {
+      .bg-static-layer {
+        background-size: cover;
+        background-position: center center;
+      }
+    }
+
+    /* Fireworks canvas layer */
+    #fireworksCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Bottom dock: Music / History / Settings (iOS app-icon style) */
+    .bottom-dock {
+      position: absolute;
+      left: 50%;
+      bottom: max(14px, calc(env(safe-area-inset-bottom) + 6px));
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 10px 20px 8px;
+      border-radius: 28px;
+      background: rgba(72, 4, 4, 0.46);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4);
+      backdrop-filter: blur(14px) saturate(1.4);
+      border: 1px solid rgba(255, 211, 105, 0.38);
+      box-shadow: 0 8px 22px rgba(30, 2, 2, 0.45), inset 0 1px 0 rgba(255, 240, 184, 0.25);
+    }
+
+    .dock-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: 58px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .dock-icon {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 23%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .dock-item:active .dock-icon {
+      transform: scale(0.9);
+      filter: brightness(0.9);
+    }
+
+    .dock-icon svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .dock-icon.icon-music {
+      background: linear-gradient(160deg, #e53030 0%, #a30d0d 100%);
+    }
+
+    .dock-icon.icon-history {
+      background: linear-gradient(160deg, #ffc94d 0%, #e08a12 100%);
+    }
+
+    /* iOS Settings app look: silver squircle + dark gear */
+    .dock-icon.icon-settings {
+      background: linear-gradient(160deg, #d9dadf 0%, #8e8f96 100%);
+    }
+
+    .dock-icon.icon-settings svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .update-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ff3b30;
+      border: 2px solid #fff;
+      display: none;
+      z-index: 2;
+    }
+
+    .update-dot.visible {
+      display: block;
+      animation: pulseBadge 1.5s infinite;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    /* Fortune Cylinder Stage (Positioned in open courtyard below main banner, above bottom clouds) */
+    .fortune-stage {
+      position: absolute;
+      left: 50%;
+      bottom: 15%;
+      transform: translateX(-50%);
+      width: 256px;
+      height: 340px;
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Multi-Layer SVG Container for Hexagonal Box + 8 Individual Paddle Cards */
+    .cylinder-assembly {
+      position: relative;
+      width: 236px;
+      height: 334px;
+      transform-origin: 50% 90%;
+      will-change: transform;
+    }
+
+    /* Shaking animation for the whole hexagonal box during 4s */
+    .cylinder-assembly.is-shaking {
+      animation: cylinderShake 0.24s ease-in-out infinite;
+    }
+
+    @keyframes cylinderShake {
+      0%   { transform: rotate(0deg) translateY(0px); }
+      18%  { transform: rotate(-9deg) translateY(-6px); }
+      38%  { transform: rotate(8deg) translateY(-2px); }
+      58%  { transform: rotate(-7deg) translateY(-8px); }
+      78%  { transform: rotate(8.5deg) translateY(-3px); }
+      100% { transform: rotate(0deg) translateY(0px); }
+    }
+
+    /* Layer 1: Back Inner Walls of Hexagonal Fortune Box */
+    .tube-back-layer {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 196px;
+      height: 235px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Layer 2: Container for 8 Separated SVG Paddle Fortune Cards */
+    .sticks-layer-group {
+      position: absolute;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 190px;
+      height: 245px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .bamboo-stick-svg {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 42px;
+      height: 154px;
+      transform-origin: 50% 94%;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      will-change: transform;
+      filter: drop-shadow(0 3px 5px rgba(55, 2, 2, 0.45));
+    }
+
+    /* Individual stick rattle animation during 4s shake */
+    .cylinder-assembly.is-shaking .bamboo-stick-svg {
+      animation: stickRattle 0.19s ease-in-out infinite alternate;
+      animation-delay: var(--rattle-delay, 0s);
+    }
+
+    @keyframes stickRattle {
+      0% {
+        transform: translateX(var(--base-x, 0px)) translateY(var(--base-y, 0px)) rotate(var(--base-rot, 0deg));
+      }
+      50% {
+        transform: translateX(calc(var(--base-x, 0px) + var(--shake-x, 2px))) translateY(calc(var(--base-y, 0px) - var(--shake-lift, 16px))) rotate(calc(var(--base-rot, 0deg) + var(--shake-rot, 5deg)));
+      }
+      100% {
+        transform: translateX(calc(var(--base-x, 0px) - var(--shake-x, 2px))) translateY(calc(var(--base-y, 0px) - 5px)) rotate(calc(var(--base-rot, 0deg) - var(--shake-rot, 5deg)));
+      }
+    }
+
+    /* Winning card emerging upward out of the hexagonal box */
+    .bamboo-stick-svg.is-winner {
+      z-index: 6 !important;
+      transform: translateX(-50%) translateY(-104px) rotate(0deg) scale(1.22) !important;
+      filter: drop-shadow(0 0 16px rgba(255, 224, 102, 0.95));
+    }
+
+    /* Golden aura burst behind winning stick */
+    .winner-aura {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.4);
+      width: 180px;
+      height: 180px;
+      z-index: 5;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .winner-aura.active {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+      animation: spinAura 8s linear infinite;
+    }
+
+    @keyframes spinAura {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to   { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    /* Layer 3: Front 3 Faces of Hexagonal Crimson & Gold Box */
+    .tube-front-layer {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 196px;
+      height: 235px;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 18px rgba(48, 2, 2, 0.62));
+    }
+
+    /* Modal Backdrop & Cards */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(38, 2, 2, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      max-height: 84dvh;
+      background: linear-gradient(180deg, #fffdf7 0%, #fff3d6 100%);
+      border: 3px solid var(--gold-deep);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 0 2px #fff6db;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.86) translateY(18px);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #a60d0d 0%, #6e0505 100%);
+      padding: 14px 16px;
+      border-bottom: 2px solid var(--gold-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--gold-main);
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 211, 105, 0.65);
+      background: rgba(65, 2, 2, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-close-btn:active {
+      transform: scale(0.9);
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      color: var(--text-dark);
+      flex: 1;
+    }
+
+    /* Fortune Result Popup Specific Styling */
+    .result-card {
+      text-align: center;
+      background: radial-gradient(circle at top, #fffdf8 0%, #ffefc7 100%);
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #960b0b;
+      color: var(--gold-main);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      border: 1px solid var(--gold-main);
+    }
+
+    .result-stick-name {
+      font-size: 26px;
+      font-weight: 900;
+      color: #9e0b0b;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .result-scroll-box {
+      position: relative;
+      background: #fff9eb;
+      border: 2px solid #d99426;
+      border-radius: 14px;
+      padding: 20px 16px;
+      margin: 6px 0 14px;
+      box-shadow: inset 0 2px 8px rgba(180, 110, 15, 0.12);
+    }
+
+    .result-content-text {
+      font-size: 18px;
+      line-height: 1.55;
+      font-weight: 700;
+      color: #4d0b0b;
+      word-break: break-word;
+    }
+
+    .result-time {
+      font-size: 12px;
+      color: #8a5a2b;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    /* Primary & Secondary Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--gold-main);
+      background: linear-gradient(180deg, #b81212 0%, #7d0606 100%);
+      color: var(--gold-light);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(125, 6, 6, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #c98620;
+      background: #fff3d1;
+      color: #6e1409;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* Settings List & Toggle Switches */
+    .setting-section {
+      background: #fff9eb;
+      border: 1.5px solid #e3b464;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .setting-section-title {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #960b0b;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(196, 136, 42, 0.35);
+      gap: 10px;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .setting-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #4a0e0e;
+    }
+
+    .setting-sub {
+      font-size: 12px;
+      color: #7d5228;
+      margin-top: 2px;
+    }
+
+    /* Custom Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #d4bfa0;
+      transition: 0.25s;
+      border-radius: 34px;
+      border: 1.5px solid #b58338;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 2.5px;
+      background-color: #fffdf8;
+      transition: 0.25s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    input:checked + .slider {
+      background-color: #a60d0d;
+      border-color: var(--gold-deep);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(21px);
+      background-color: var(--gold-main);
+    }
+
+    /* Protected Fortune Menu Trigger Card */
+    .protected-menu-btn {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 2px solid #d48817;
+      background: linear-gradient(135deg, #9e0b0b 0%, #6e0505 100%);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(110, 5, 5, 0.25);
+    }
+
+    .protected-menu-btn:active {
+      transform: scale(0.98);
+    }
+
+    .protected-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .protected-menu-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-main);
+    }
+
+    .protected-menu-desc {
+      font-size: 11.5px;
+      color: #ffe8ad;
+      margin-top: 2px;
+    }
+
+    /* Passcode Keypad View */
+    .passcode-box {
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .passcode-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0 12px;
+    }
+
+    .passcode-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #9e0b0b;
+      background: transparent;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .passcode-dot.filled {
+      background: #9e0b0b;
+      transform: scale(1.1);
+    }
+
+    .passcode-dots.shake-error {
+      animation: errorShake 0.35s ease;
+    }
+
+    @keyframes errorShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .passcode-error-msg {
+      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #b91414;
+      margin-bottom: 12px;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 260px;
+      margin: 0 auto 14px;
+    }
+
+    .key-btn {
+      height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid #d48817;
+      background: #fff6de;
+      color: #5c0404;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    .key-btn:active {
+      background: #f5d996;
+      transform: scale(0.95);
+    }
+
+    .key-btn.key-action {
+      font-size: 13px;
+      font-weight: 700;
+      background: #f7e4b5;
+    }
+
+    /* Fortune Config List (Unlocked Admin View) */
+    .rate-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #fcedc7;
+      border: 1.5px solid #d48817;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .rate-total-ok {
+      color: #15803d;
+    }
+
+    .rate-total-warn {
+      color: #b91414;
+    }
+
+    .fortune-edit-item {
+      background: #fff9eb;
+      border: 1.5px solid #dfb063;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .fortune-edit-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .fortune-index-badge {
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #960b0b;
+      color: var(--gold-main);
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #cfa052;
+      background: #ffffff;
+      color: #3d0909;
+      font-size: 13.5px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: #9e0b0b;
+    }
+
+    .rate-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: 86px;
+      flex-shrink: 0;
+    }
+
+    .rate-input {
+      width: 62px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .admin-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* History List Styling */
+    .history-empty {
+      text-align: center;
+      padding: 28px 12px;
+      color: #825226;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .history-item {
+      background: #fff9eb;
+      border: 1.5px solid #e0b163;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+    }
+
+    .history-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .history-stick-tag {
+      font-size: 13px;
+      font-weight: 900;
+      color: #960b0b;
+      text-transform: uppercase;
+    }
+
+    .history-date {
+      font-size: 11.5px;
+      color: #85582b;
+    }
+
+    .history-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #420b0b;
+      line-height: 1.4;
+    }
+
+    /* Inline Toast Feedback */
+    .toast-banner {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(82, 4, 4, 0.95);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold-main);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
-<main id="app" aria-label="Minigame Hái quẻ bình an">
-  <canvas id="fireworks"></canvas>
-  <svg id="fortune-art" viewBox="0 0 360 330" role="img" aria-label="Ống đựng thẻ tre gieo quẻ"><defs><linearGradient id="wood" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffdb79"/><stop offset=".3" stop-color="#e99a2d"/><stop offset=".65" stop-color="#ffca61"/><stop offset="1" stop-color="#a94b12"/></linearGradient><linearGradient id="lacquer" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f53b25"/><stop offset=".5" stop-color="#b70b12"/><stop offset="1" stop-color="#69000a"/></linearGradient><linearGradient id="gold" x1="0" x2="1"><stop stop-color="#fff0a7"/><stop offset=".5" stop-color="#e9a52e"/><stop offset="1" stop-color="#fff0a7"/></linearGradient></defs><ellipse cx="180" cy="290" rx="145" ry="18" fill="#ffcb53" opacity=".3"/><g id="sticks"><g class="bamboo" transform="translate(72 150) rotate(-23)"><rect width="30" height="130" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 65l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(101 123) rotate(-15)"><rect width="30" height="151" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 75l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(132 107) rotate(-8)"><rect width="30" height="165" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 82l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(165 89) rotate(0)"><rect width="30" height="183" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 91l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(198 108) rotate(8)"><rect width="30" height="164" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 82l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(229 125) rotate(15)"><rect width="30" height="149" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 74l7 7-7 7-7-7z" fill="#c35a16"/></g><g class="bamboo" transform="translate(258 151) rotate(23)"><rect width="30" height="128" rx="8" fill="url(#wood)" stroke="#8e3d10" stroke-width="3"/><path d="M4 13h22M4 20h22" stroke="#9a4c16" stroke-width="3"/><path d="M15 64l7 7-7 7-7-7z" fill="#c35a16"/></g></g><g id="pot-body"><path d="M62 190 Q180 220 298 190 L280 282 Q180 310 80 282Z" fill="url(#lacquer)" stroke="#f5c55a" stroke-width="5"/><path d="M68 204 Q180 231 292 204" fill="none" stroke="#ffdb79" stroke-width="4"/><path d="M55 185 Q180 215 305 185 L298 207 Q180 239 62 207Z" fill="url(#gold)" stroke="#a74a0d" stroke-width="4"/><path d="M48 278 Q180 310 312 278 L312 300 Q180 334 48 300Z" fill="url(#lacquer)" stroke="#f5c55a" stroke-width="5"/><path d="M130 236l50-31 50 31-50 31z" fill="#a6000a" stroke="#ffda75" stroke-width="4"/><text x="180" y="246" text-anchor="middle" fill="#ffe9a8" font-size="27" font-weight="900" font-family="Roboto,Arial">TẾT</text><ellipse class="rim-glow" cx="180" cy="190" rx="128" ry="23" fill="none" stroke="#fff0a4" stroke-width="4"/></g></svg>
-  <div class="top-actions">
-    <div class="action-group">
-      <button class="icon-btn" id="musicBtn" aria-label="Bật hoặc tắt nhạc" title="Nhạc">♫</button>
-      <button class="icon-btn" id="historyBtn" aria-label="Lịch sử" title="Lịch sử">◷</button>
-    </div>
-    <button class="icon-btn" id="settingsBtn" aria-label="Cài đặt" title="Cài đặt">⚙<i class="version-dot" id="updateDot"></i></button>
-  </div>
-  <button id="pot-hit" aria-label="Chạm vào ống quẻ để gieo quẻ"></button>
-  <div id="hint"><span>CHẠM VÀO ỐNG QUẺ ĐỂ GIEO QUẺ</span></div>
+  <div class="game-stage" id="gameStage">
+    <!-- 1. Static Untouched Background Layer -->
+    <div class="bg-static-layer" aria-hidden="true"></div>
 
-  <div class="overlay" id="resultOverlay">
-    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
-      <button class="close" data-close="resultOverlay" aria-label="Đóng">×</button>
-      <h2 id="resultTitle">🌸 QUẺ ĐẦU NĂM 🌸</h2>
-      <div class="result-card stick-rise" id="resultCard">
-        <div class="small">HÁI QUẺ BÌNH AN</div>
-        <div class="number" id="resultNumber">QUẺ 01</div>
-        <div class="message" id="resultMessage">Nội dung quẻ</div>
-        <div class="small" style="margin-top:14px">CHÚC BẠN NĂM MỚI AN KHANG</div>
+    <!-- 2. Golden Fireworks Overlay Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- 3. Bottom Dock (Music, History, Settings) -->
+    <nav class="bottom-dock" aria-label="Thanh chức năng">
+      <button class="dock-item" id="btnMusic" type="button" aria-label="Bật tắt nhạc nền">
+        <span class="dock-icon icon-music">
+          <svg id="iconMusicOn" viewBox="0 0 24 24" fill="none">
+            <path d="M9 17.5V6.2L19 4V15.3" stroke="#FFF0B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6.5" cy="17.5" r="2.8" fill="#FFF0B8"/>
+            <circle cx="16.5" cy="15.3" r="2.8" fill="#FFF0B8"/>
+          </svg>
+          <svg id="iconMusicOff" class="hidden-view" viewBox="0 0 24 24" fill="none">
+            <path d="M9 17.5V6.2L19 4V15.3" stroke="#FFF0B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+            <circle cx="6.5" cy="17.5" r="2.6" fill="#FFF0B8" opacity="0.55"/>
+            <circle cx="16.5" cy="15.3" r="2.6" fill="#FFF0B8" opacity="0.55"/>
+            <line x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Nhạc</span>
+      </button>
+
+      <button class="dock-item" id="btnHistory" type="button" aria-label="Lịch sử gieo quẻ">
+        <span class="dock-icon icon-history">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.2" stroke="#fff" stroke-width="2.2"/>
+            <path d="M12 7.6V12.2L15.2 14" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Lịch sử</span>
+      </button>
+
+      <button class="dock-item" id="btnSettings" type="button" aria-label="Cài đặt">
+        <span class="dock-icon icon-settings">
+          <span class="update-dot" id="updateBadgeDot"></span>
+          <svg viewBox="0 0 40 40" fill="none">
+            <defs>
+              <linearGradient id="gearMetal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6b6c73"/>
+                <stop offset="100%" stop-color="#3b3c42"/>
+              </linearGradient>
+            </defs>
+            <path d="M31.75,16.73 L35.33,17.74 L35.33,22.26 L31.75,23.27 L30.62,26.00 L32.44,29.25 L29.25,32.44 L26.00,30.62 L23.27,31.75 L22.26,35.33 L17.74,35.33 L16.73,31.75 L14.00,30.62 L10.75,32.44 L7.56,29.25 L9.38,26.00 L8.25,23.27 L4.67,22.26 L4.67,17.74 L8.25,16.73 L9.38,14.00 L7.56,10.75 L10.75,7.56 L14.00,9.38 L16.73,8.25 L17.74,4.67 L22.26,4.67 L23.27,8.25 L26.00,9.38 L29.25,7.56 L32.44,10.75 L30.62,14.00 Z" fill="url(#gearMetal)" stroke="url(#gearMetal)" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="8.6" fill="#c9cacf"/>
+            <circle cx="20" cy="20" r="5.6" fill="url(#gearMetal)"/>
+            <circle cx="20" cy="20" r="2.4" fill="#c9cacf"/>
+          </svg>
+        </span>
+        <span>Cài đặt</span>
+      </button>
+    </nav>
+
+    <!-- 4. Interactive Hexagonal Fortune Box & 8 Separate SVG Paddle Fortune Cards -->
+    <main class="fortune-stage" id="fortuneTrigger" role="button" tabindex="0" aria-label="Chạm vào hộp quẻ để gieo quẻ đầu năm">
+      <div class="cylinder-assembly" id="cylinderAssembly">
+        <!-- Winner Radial Aura SVG -->
+        <svg class="winner-aura" id="winnerAura" viewBox="0 0 160 160" fill="none">
+          <defs>
+            <radialGradient id="auraGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF4B8" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#FFD369" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#FFD369" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="80" cy="80" r="76" fill="url(#auraGrad)"/>
+          <g stroke="#FFF0B8" stroke-width="1.8" stroke-linecap="round" opacity="0.85">
+            <line x1="80" y1="6" x2="80" y2="28"/>
+            <line x1="80" y1="132" x2="80" y2="154"/>
+            <line x1="6" y1="80" x2="28" y2="80"/>
+            <line x1="132" y1="80" x2="154" y2="80"/>
+            <line x1="27" y1="27" x2="43" y2="43"/>
+            <line x1="117" y1="117" x2="133" y2="133"/>
+            <line x1="133" y1="27" x2="117" y2="43"/>
+            <line x1="43" y1="117" x2="27" y2="133"/>
+          </g>
+        </svg>
+
+        <!-- SVG LAYER 1: Back Inner Walls of Hexagonal Fortune Box -->
+        <svg class="tube-back-layer" viewBox="0 0 200 240" fill="none">
+          <defs>
+            <linearGradient id="hexInnerLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#5E0505"/>
+              <stop offset="100%" stop-color="#300202"/>
+            </linearGradient>
+            <linearGradient id="hexInnerCenter" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#450303"/>
+              <stop offset="100%" stop-color="#220101"/>
+            </linearGradient>
+            <linearGradient id="hexInnerRight" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6B0606"/>
+              <stop offset="100%" stop-color="#360202"/>
+            </linearGradient>
+          </defs>
+          <!-- Back-Left Inner Face -->
+          <polygon points="22,68 64,48 64,142 22,142" fill="url(#hexInnerLeft)"/>
+          <!-- Back-Center Inner Face -->
+          <polygon points="64,48 136,48 136,142 64,142" fill="url(#hexInnerCenter)"/>
+          <!-- Back-Right Inner Face -->
+          <polygon points="136,48 178,68 178,142 136,142" fill="url(#hexInnerRight)"/>
+          <!-- Inner vertical crease lines -->
+          <line x1="64" y1="48" x2="64" y2="130" stroke="#240101" stroke-width="1.2"/>
+          <line x1="136" y1="48" x2="136" y2="130" stroke="#240101" stroke-width="1.2"/>
+          <!-- Back Top Rim Edge Highlight -->
+          <polyline points="22,68 64,48 136,48 178,68" fill="none" stroke="#E82424" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- SVG LAYER 2: 8 Separate SVG Paddle Fortune Cards (Generated dynamically as 8 distinct SVG layers) -->
+        <div class="sticks-layer-group" id="sticksLayerGroup"></div>
+
+        <!-- SVG LAYER 3: Front 3 Faces of Hexagonal Crimson & Gold Fortune Box -->
+        <svg class="tube-front-layer" viewBox="0 0 200 240" fill="none">
+          <defs>
+            <!-- Left Angled Face Crimson Gradient -->
+            <linearGradient id="hexLeftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#B00E0E"/>
+              <stop offset="100%" stop-color="#870707"/>
+            </linearGradient>
+            <!-- Center Flat Face Bright Crimson Gradient -->
+            <linearGradient id="hexCenterFace" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#E31717"/>
+              <stop offset="55%" stop-color="#CF1111"/>
+              <stop offset="100%" stop-color="#B30C0C"/>
+            </linearGradient>
+            <!-- Right Angled Face Crimson Gradient -->
+            <linearGradient id="hexRightFace" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#BA1010"/>
+              <stop offset="100%" stop-color="#8F0808"/>
+            </linearGradient>
+
+            <!-- Gold Foil Gradients for Center vs Side Faces -->
+            <linearGradient id="goldCenterBand" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFD45A"/>
+              <stop offset="50%" stop-color="#FFE380"/>
+              <stop offset="100%" stop-color="#F7C242"/>
+            </linearGradient>
+            <linearGradient id="goldSideLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#C98A18"/>
+              <stop offset="100%" stop-color="#E6A928"/>
+            </linearGradient>
+            <linearGradient id="goldSideRight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#E8AC2C"/>
+              <stop offset="100%" stop-color="#C48514"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 3 Outer Hexagonal Vertical Faces -->
+          <!-- Left Angled Face -->
+          <polygon points="22,68 64,88 64,226 22,206" fill="url(#hexLeftFace)"/>
+          <!-- Center Front Face -->
+          <polygon points="64,88 136,88 136,226 64,226" fill="url(#hexCenterFace)"/>
+          <!-- Right Angled Face -->
+          <polygon points="136,88 178,68 178,206 136,226" fill="url(#hexRightFace)"/>
+
+          <!-- Upper Golden Ribbon Band across all 3 visible faces -->
+          <polygon points="22,78 64,98 64,109 22,89" fill="url(#goldSideLeft)"/>
+          <polygon points="64,98 136,98 136,109 64,109" fill="url(#goldCenterBand)"/>
+          <polygon points="136,98 178,78 178,89 136,109" fill="url(#goldSideRight)"/>
+
+          <!-- Lower Thin Golden Ribbon Stripe -->
+          <polygon points="22,172 64,192 64,200 22,180" fill="url(#goldSideLeft)"/>
+          <polygon points="64,192 136,192 136,200 64,200" fill="url(#goldCenterBand)"/>
+          <polygon points="136,192 178,172 178,180 136,200" fill="url(#goldSideRight)"/>
+
+          <!-- Bottom Thick Golden Base Trim -->
+          <polygon points="22,189 64,209 64,226 22,206" fill="url(#goldSideLeft)"/>
+          <polygon points="64,209 136,209 136,226 64,226" fill="url(#goldCenterBand)"/>
+          <polygon points="136,209 178,189 178,206 136,226" fill="url(#goldSideRight)"/>
+
+          <!-- Subtle Vertical Crease Highlights between Hexagonal Faces -->
+          <line x1="64" y1="88" x2="64" y2="226" stroke="#FF5E5E" stroke-width="0.9" opacity="0.45"/>
+          <line x1="136" y1="88" x2="136" y2="226" stroke="#FF5E5E" stroke-width="0.9" opacity="0.45"/>
+
+          <!-- Crisp Top Front Rim Highlight -->
+          <polyline points="22,68 64,88 136,88 178,68" fill="none" stroke="#FF4A4A" stroke-width="1.6" stroke-linejoin="round"/>
+
+          <!-- Center 8-Petal Golden Plum Blossom Emblem on Front Face -->
+          <g transform="translate(100, 150)">
+            <!-- 8 Rounded Golden Petals -->
+            <circle cx="0" cy="-16.5" r="8.2" fill="#FFD55A"/>
+            <circle cx="11.7" cy="-11.7" r="8.2" fill="#FFD55A"/>
+            <circle cx="16.5" cy="0" r="8.2" fill="#FFD55A"/>
+            <circle cx="11.7" cy="11.7" r="8.2" fill="#FFD55A"/>
+            <circle cx="0" cy="16.5" r="8.2" fill="#FFD55A"/>
+            <circle cx="-11.7" cy="11.7" r="8.2" fill="#FFD55A"/>
+            <circle cx="-16.5" cy="0" r="8.2" fill="#FFD55A"/>
+            <circle cx="-11.7" cy="-11.7" r="8.2" fill="#FFD55A"/>
+            <!-- Golden Petal Base Fill -->
+            <circle cx="0" cy="0" r="15" fill="#FFD55A"/>
+
+            <!-- Crimson Center Core -->
+            <circle cx="0" cy="0" r="6.8" fill="#CC1010"/>
+
+            <!-- 8 Crimson Stamen Rays & Tip Dots -->
+            <g stroke="#CC1010" stroke-width="1.35" stroke-linecap="round">
+              <line x1="0" y1="0" x2="0" y2="-15.5"/>
+              <line x1="0" y1="0" x2="11" y2="-11"/>
+              <line x1="0" y1="0" x2="15.5" y2="0"/>
+              <line x1="0" y1="0" x2="11" y2="11"/>
+              <line x1="0" y1="0" x2="0" y2="15.5"/>
+              <line x1="0" y1="0" x2="-11" y2="11"/>
+              <line x1="0" y1="0" x2="-15.5" y2="0"/>
+              <line x1="0" y1="0" x2="-11" y2="-11"/>
+            </g>
+            <g fill="#CC1010">
+              <circle cx="0" cy="-16.2" r="1.5"/>
+              <circle cx="11.5" cy="-11.5" r="1.5"/>
+              <circle cx="16.2" cy="0" r="1.5"/>
+              <circle cx="11.5" cy="11.5" r="1.5"/>
+              <circle cx="0" cy="16.2" r="1.5"/>
+              <circle cx="-11.5" cy="11.5" r="1.5"/>
+              <circle cx="-16.2" cy="0" r="1.5"/>
+              <circle cx="-11.5" cy="-11.5" r="1.5"/>
+            </g>
+          </g>
+        </svg>
       </div>
-      <div class="btn-row"><button class="gold-btn" id="againBtn">GIEO QUẺ TIẾP</button><button class="gold-btn" data-close="resultOverlay">ĐÓNG</button></div>
-    </section>
+    </main>
+
+    <!-- 5. Fortune Result Popup Modal -->
+    <div class="modal-overlay" id="resultModal" role="dialog" aria-modal="true">
+      <div class="modal-card result-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.8 8.5L21.8 9.2L16.5 13.8L18.1 20.7L12 17L5.9 20.7L7.5 13.8L2.2 9.2L9.2 8.5L12 2Z" fill="#FFD369"/>
+            </svg>
+            <span class="modal-title">Lộc Quẻ Đầu Năm</span>
+          </div>
+          <button class="modal-close-btn" id="btnCloseResult" type="button" aria-label="Đóng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M6 6L18 18M18 6L6 18" stroke="#FFD369" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="result-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="5" fill="#FFD369"/>
+            </svg>
+            <span>Quẻ Cát Tường</span>
+          </div>
+          <div class="result-stick-name" id="resultStickName">Quẻ 1</div>
+          <div class="result-scroll-box">
+            <div class="result-content-text" id="resultStickContent">Nội dung A</div>
+          </div>
+          <div class="result-time" id="resultTimestamp"></div>
+          <button class="btn-primary" id="btnAcceptFortune" type="button">
+            <span>Nhận Lộc Đầu Xuân</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. History Modal -->
+    <div class="modal-overlay" id="historyModal" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="4" width="16" height="16" rx="3" stroke="#FFD369" stroke-width="2"/>
+              <path d="M12 8V12L15 14" stroke="#FFF0B8" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span class="modal-title">Lịch Sử Gieo Quẻ</span>
+          </div>
+          <button class="modal-close-btn" id="btnCloseHistory" type="button" aria-label="Đóng lịch sử">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M6 6L18 18M18 6L6 18" stroke="#FFD369" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="historyListContainer"></div>
+          <button class="btn-secondary" id="btnClearHistory" type="button" style="margin-top: 8px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <path d="M4 7H20M9 7V4H15V7M7 7L8 20H16L17 7" stroke="#8F0B0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="clearHistoryLabel">Xóa Toàn Bộ Lịch Sử</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Settings Modal (General + Passcode 1234 Gate + Fortune Rate Editor + Offline Version Updater) -->
+    <div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M19.03,10.05 L21.20,10.65 L21.20,13.35 L19.03,13.95 L18.36,15.59 L19.46,17.55 L17.55,19.46 L15.59,18.36 L13.95,19.03 L13.35,21.20 L10.65,21.20 L10.05,19.03 L8.41,18.36 L6.45,19.46 L4.54,17.55 L5.64,15.59 L4.97,13.95 L2.80,13.35 L2.80,10.65 L4.97,10.05 L5.64,8.41 L4.54,6.45 L6.45,4.54 L8.41,5.64 L10.05,4.97 L10.65,2.80 L13.35,2.80 L13.95,4.97 L15.59,5.64 L17.55,4.54 L19.46,6.45 L18.36,8.41 Z" fill="#FFD369" stroke="#FFD369" stroke-width="1.3" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="3.4" fill="#7D0606"/>
+            </svg>
+            <span class="modal-title" id="settingsModalTitle">Cài Đặt Trò Chơi</span>
+          </div>
+          <button class="modal-close-btn" id="btnCloseSettings" type="button" aria-label="Đóng cài đặt">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M6 6L18 18M18 6L6 18" stroke="#FFD369" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <!-- VIEW A: Main Settings Menu -->
+          <div id="settingsMainView">
+            <div class="setting-section">
+              <div class="setting-section-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 18V6L19 4V16" stroke="#960B0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="6.5" cy="18" r="2.5" fill="#960B0B"/>
+                  <circle cx="16.5" cy="16" r="2.5" fill="#960B0B"/>
+                </svg>
+                <span>Âm Thanh & Hiệu Ứng</span>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Nhạc nền không lời Tết</div>
+                  <div class="setting-sub">Giai điệu xuân nhẹ nhàng, không chạy nền khóa màn hình</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleBgm" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Hiệu ứng âm thanh lắc & mở quẻ</div>
+                  <div class="setting-sub">Tiếng thẻ quẻ va chạm và chuông chúc mừng</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleSfx" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Hiệu ứng pháo hoa</div>
+                  <div class="setting-sub">Pháo hoa vàng rực rỡ trên nền trời</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleFireworks" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Separate Menu for Fortune Contents & Probabilities (Passcode Protected) -->
+            <div class="setting-section">
+              <div class="setting-section-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <rect x="5" y="11" width="14" height="10" rx="2" stroke="#960B0B" stroke-width="2.2"/>
+                  <path d="M8 11V7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7V11" stroke="#960B0B" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <span>Cấu Hình Quà & Tỉ Lệ Quẻ</span>
+              </div>
+
+              <button class="protected-menu-btn" id="btnOpenPasscode" type="button">
+                <div class="protected-menu-left">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="10" width="16" height="11" rx="2.5" fill="#FFD369"/>
+                    <path d="M8 10V7C8 4.79 9.79 3 12 3C14.21 3 16 4.79 16 7V10" stroke="#FFF0B8" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="12" cy="15.5" r="1.6" fill="#7D0606"/>
+                  </svg>
+                  <div>
+                    <div class="protected-menu-title">Quẻ Thẻ & Tỉ Lệ Trúng</div>
+                    <div class="protected-menu-desc">Yêu cầu mật khẩu để chỉnh nội dung 8 quẻ</div>
+                  </div>
+                </div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 6L15 12L9 18" stroke="#FFD369" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Offline & Auto Version Check Section -->
+            <div class="setting-section" style="margin-bottom: 0;">
+              <div class="setting-section-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C14.8 4 17.26 5.44 18.68 7.62" stroke="#960B0B" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M19 3V8H14" stroke="#960B0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Phiên Bản & Chế Độ Offline</span>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label" id="versionDisplayLabel">Phiên bản hiện tại: v1.2.0</div>
+                  <div class="setting-sub" id="updateStatusText">Sẵn sàng hoạt động Offline</div>
+                </div>
+              </div>
+
+              <button class="btn-secondary" id="btnCheckUpdate" type="button" style="margin-top: 8px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path d="M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C15.3 3 18.18 4.78 19.75 7.43" stroke="#6E1409" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M21 3V8H16" stroke="#6E1409" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Kiểm Tra & Cập Nhật Phiên Bản Mới</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- VIEW B: Passcode Gate (1234) -->
+          <div id="settingsPasscodeView" class="hidden-view">
+            <div class="passcode-box">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" style="margin: 0 auto 6px;">
+                <rect x="4" y="10" width="16" height="11" rx="2.5" fill="#9E0B0B" stroke="#D48817" stroke-width="1.6"/>
+                <path d="M8 10V7C8 4.79 9.79 3 12 3C14.21 3 16 4.79 16 7V10" stroke="#9E0B0B" stroke-width="2.3" stroke-linecap="round"/>
+                <circle cx="12" cy="15.5" r="1.8" fill="#FFD369"/>
+              </svg>
+              <div style="font-size: 15px; font-weight: 900; color: #7D0606;">NHẬP MẬT KHẨU QUẢN TRỊ</div>
+              <div style="font-size: 12.5px; color: #7A5026; margin-top: 3px;">Nhập mã 4 chữ số để cài đặt nội dung và tỉ lệ quẻ</div>
+
+              <div class="passcode-dots" id="passcodeDots">
+                <span class="passcode-dot"></span>
+                <span class="passcode-dot"></span>
+                <span class="passcode-dot"></span>
+                <span class="passcode-dot"></span>
+              </div>
+              <div class="passcode-error-msg" id="passcodeErrorMsg"></div>
+
+              <div class="keypad-grid" id="keypadGrid">
+                <button class="key-btn" type="button" data-key="1">1</button>
+                <button class="key-btn" type="button" data-key="2">2</button>
+                <button class="key-btn" type="button" data-key="3">3</button>
+                <button class="key-btn" type="button" data-key="4">4</button>
+                <button class="key-btn" type="button" data-key="5">5</button>
+                <button class="key-btn" type="button" data-key="6">6</button>
+                <button class="key-btn" type="button" data-key="7">7</button>
+                <button class="key-btn" type="button" data-key="8">8</button>
+                <button class="key-btn" type="button" data-key="9">9</button>
+                <button class="key-btn key-action" type="button" id="btnPasscodeBack">Quay Lại</button>
+                <button class="key-btn" type="button" data-key="0">0</button>
+                <button class="key-btn key-action" type="button" id="btnPasscodeDel">Xóa</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW C: Fortune Contents & Probabilities Editor (Unlocked after 1234) -->
+          <div id="settingsFortuneEditorView" class="hidden-view">
+            <div class="rate-summary-bar">
+              <span>Tổng tỉ lệ 8 quẻ:</span>
+              <span id="totalRateDisplay" class="rate-total-ok">100%</span>
+            </div>
+
+            <div id="fortuneEditorList"></div>
+
+            <div class="admin-btn-row">
+              <button class="btn-secondary" id="btnResetDefaultFortunes" type="button">
+                <span>Mặc Định</span>
+              </button>
+              <button class="btn-secondary" id="btnBackFromEditor" type="button">
+                <span>Quay Lại</span>
+              </button>
+            </div>
+            <button class="btn-primary" id="btnSaveFortunes" type="button" style="margin-top: 9px;">
+              <span>Lưu Cài Đặt Quẻ Thẻ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline Toast Notification -->
+    <div class="toast-banner" id="toastBanner"></div>
   </div>
 
-  <div class="overlay" id="settingsOverlay">
-    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-      <button class="close" data-close="settingsOverlay" aria-label="Đóng">×</button>
-      <h2 id="settingsTitle">⚙ CÀI ĐẶT MINIGAME</h2>
-      <h2 style="font-size:17px">ÂM THANH & HIỆU ỨNG</h2>
-      <label class="field"><input id="musicSetting" type="checkbox" style="width:auto;margin-right:8px"> Bật nhạc nền Tết</label>
-      <label class="field"><input id="fireworksSetting" type="checkbox" style="width:auto;margin-right:8px"> Bật hiệu ứng pháo hoa</label>
-      <div class="btn-row"><button class="gold-btn" id="openAdmin">QUẢN LÝ QUẺ & TỈ LỆ 🔒</button></div>
-      <hr style="border-color:#f4d17b55;margin:18px 0">
-      <h2 style="font-size:17px">CẬP NHẬT & OFFLINE</h2>
-      <p class="muted" id="updateStatus">Đang kiểm tra phiên bản…</p>
-      <p class="muted">Phiên bản <b id="versionText">1.0.0</b> · Có thể cài lên màn hình chính và chơi offline sau lần tải đầu tiên.</p>
-      <div class="btn-row"><button class="gold-btn" id="checkUpdate">KIỂM TRA CẬP NHẬT</button></div>
-    </section>
-  </div>
+  <script>
+    (function () {
+      'use strict';
 
-<div class="overlay" id="passcodeOverlay"><section class="panel" role="dialog" aria-modal="true"><button class="close" data-close="passcodeOverlay">×</button><h2>🔐 XÁC THỰC QUẢN TRỊ</h2><p class="muted">Nhập passcode để chỉnh nội dung quẻ và tỉ lệ.</p><label class="field" for="adminPass">Passcode</label><input id="adminPass" type="password" inputmode="numeric" maxlength="8" placeholder="Nhập passcode"><div class="btn-row"><button class="gold-btn" id="verifyPass">XÁC NHẬN</button></div><p class="muted" id="passError" style="text-align:center"></p></section></div>
-  <div class="overlay" id="adminOverlay"><section class="panel" role="dialog" aria-modal="true"><button class="close" data-close="adminOverlay">×</button><h2>🎋 QUẢN LÝ QUẺ & TỈ LỆ</h2><p class="muted">Thay đổi nội dung và trọng số. Tỉ lệ thực tế được chuẩn hoá theo tổng trọng số.</p><div id="editCards"></div><div class="btn-row"><button class="gold-btn" id="saveSettings">LƯU THAY ĐỔI</button><button class="gold-btn" id="resetSettings">MẶC ĐỊNH</button></div></section></div>
-  <div class="overlay" id="historyOverlay">
-    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
-      <button class="close" data-close="historyOverlay" aria-label="Đóng">×</button>
-      <h2 id="historyTitle">📜 LỊCH SỬ GIEO QUẺ</h2>
-      <div id="historyList"></div>
-      <div class="btn-row"><button class="gold-btn" id="clearHistory">XOÁ LỊCH SỬ</button><button class="gold-btn" data-close="historyOverlay">ĐÓNG</button></div>
-    </section>
-  </div>
-  <div id="toast"></div>
-</main>
-<script>
-(() => {
-'use strict';
-const VERSION='1.0.0';
-const defaults=[
- ['Nội dung A',20],['Nội dung B',10],['Nội dung C',10],['Nội dung D',10],
- ['Nội dung E',10],['Nội dung F',10],['Nội dung G',10],['Nội dung H',10]
-];
-const $=id=>document.getElementById(id);
-const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-let cards=read('fortuneCards',defaults.map((x,i)=>({id:i+1,text:x[0],weight:x[1]})));
-let history=read('fortuneHistory',[]);
-let busy=false, audioCtx=null, musicOn=localStorage.getItem('musicOn')!=='false', musicTimer=null, musicStep=0, activeOsc=[];
-const app=$('app'), pot=$('pot-hit'), hint=$('hint');
-function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
-function open(id){$(id).classList.add('show')}
-function close(id){$(id).classList.remove('show')}
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>close(b.dataset.close)));
-function weightedPick(){let total=cards.reduce((s,c)=>s+Math.max(0,Number(c.weight)||0),0);if(total<=0)return cards[0];let r=Math.random()*total;for(const c of cards){r-=Math.max(0,Number(c.weight)||0);if(r<0)return c}return cards[cards.length-1]}
-function ensureAudio(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC()}if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
-function tone(freq,duration=.2,type='sine',volume=.035,delay=0){const ctx=ensureAudio();if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,ctx.currentTime+delay);g.gain.setValueAtTime(.0001,ctx.currentTime+delay);g.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+delay+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+delay+duration);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+duration+.04)}
-function startMusic(){ensureAudio();if(!audioCtx||!musicOn||musicTimer)return;const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];musicStep=0;musicTimer=setInterval(()=>{if(!musicOn)return;const n=notes[musicStep++%notes.length];tone(n,.65,'sine',.012);if(musicStep%4===1)tone(n/2,.85,'triangle',.009,.02);if(musicStep%8===0)tone(n*1.5,.35,'sine',.006,.08)},460)}
-function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
-function setMusic(on){musicOn=on;$('musicBtn').textContent=on?'♫':'♪';$('musicBtn').style.opacity=on?'1':'.55';if(on)startMusic();else stopMusic()}
-$('musicBtn').addEventListener('click',()=>{setMusic(!musicOn);if(musicOn)toast('Đã bật nhạc nền')});
-function rattle(){for(let i=0;i<9;i++){tone(180+Math.random()*90,.07,'square',.012,i*.11);tone(320+Math.random()*80,.05,'triangle',.008,i*.11+.035)}}
-function revealSound(){[659,784,988,1175,1318].forEach((n,i)=>tone(n,.5,'sine',.035,i*.11));tone(392,1,'triangle',.02,.05)}
-function shakePot(){const art=$('fortune-art');art.classList.add('is-shaking');pot.disabled=true;hint.innerHTML='<span>ĐANG GIEO QUẺ… ✨</span>';rattle();setTimeout(()=>{art.classList.remove('is-shaking');const c=weightedPick();const sticks=[...document.querySelectorAll('.bamboo')];sticks.forEach(x=>x.classList.remove('selected'));sticks[Math.floor(Math.random()*sticks.length)].classList.add('selected');setTimeout(()=>showResult(c),850)},4000)}
-function showResult(c){revealSound();$('resultNumber').textContent='QUẺ '+String(c.id).padStart(2,'0');$('resultMessage').textContent=c.text;const card=$('resultCard');card.classList.remove('stick-rise');void card.offsetWidth;card.classList.add('stick-rise');history.unshift({id:c.id,text:c.text,at:new Date().toISOString()});history=history.slice(0,100);localStorage.setItem('fortuneHistory',JSON.stringify(history));launchFireworks();open('resultOverlay');pot.disabled=false;hint.innerHTML='<span>CHẠM VÀO ỐNG QUẺ ĐỂ GIEO QUẺ</span>';busy=false}
-pot.addEventListener('click',()=>{if(busy)return;busy=true;ensureAudio();if(musicOn)startMusic();shakePot()});
-$('againBtn').addEventListener('click',()=>{close('resultOverlay');if(!busy){busy=true;setTimeout(shakePot,180)}});
-$('settingsBtn').addEventListener('click',()=>{renderSettings();open('settingsOverlay')});
-$('historyBtn').addEventListener('click',()=>{renderHistory();open('historyOverlay')});
-let fireworksOn=localStorage.getItem('fireworksOn')!=='false';
-$('musicSetting').addEventListener('change',e=>{setMusic(e.target.checked);localStorage.setItem('musicOn',String(e.target.checked))});
-$('fireworksSetting').addEventListener('change',e=>{fireworksOn=e.target.checked;localStorage.setItem('fireworksOn',String(fireworksOn))});
-$('openAdmin').addEventListener('click',()=>{close('settingsOverlay');$('adminPass').value='';$('passError').textContent='';open('passcodeOverlay')});
-$('verifyPass').addEventListener('click',()=>{if($('adminPass').value==='1234'){close('passcodeOverlay');renderSettings();open('adminOverlay')}else{$('passError').textContent='Passcode không đúng. Vui lòng thử lại.'}});
-$('adminPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('verifyPass').click()});
-function renderSettings(){ $('musicSetting').checked=musicOn; $('fireworksSetting').checked=fireworksOn; const root=$('editCards');root.innerHTML='';cards.forEach((c,i)=>{const d=document.createElement('div');d.className='card-edit';d.innerHTML=`<div class="row-fields"><div><label class="field">Quẻ ${i+1} – Nội dung</label><textarea data-text="${i}"></textarea></div><div><label class="field">Trọng số (%)</label><input data-weight="${i}" type="number" min="0" max="100" step="1"></div></div>`;root.appendChild(d);d.querySelector('textarea').value=c.text;d.querySelector('input').value=c.weight})}
-$('saveSettings').addEventListener('click',()=>{const next=cards.map((c,i)=>({id:i+1,text:$(`[data-text="${i}"]`).value.trim()||`Nội dung ${String.fromCharCode(64+i+1)}`,weight:Math.max(0,Number($(`[data-weight="${i}"]`).value)||0)}));if(next.reduce((s,c)=>s+c.weight,0)<=0){toast('Tổng trọng số phải lớn hơn 0');return}cards=next;localStorage.setItem('fortuneCards',JSON.stringify(cards));toast('Đã lưu nội dung và tỉ lệ quẻ')});
-$('resetSettings').addEventListener('click',()=>{if(!confirm('Khôi phục 8 quẻ mặc định?'))return;cards=defaults.map((x,i)=>({id:i+1,text:x[0],weight:x[1]}));localStorage.setItem('fortuneCards',JSON.stringify(cards));renderSettings();toast('Đã khôi phục mặc định')});
-function renderHistory(){const root=$('historyList');root.innerHTML='';if(!history.length){root.innerHTML='<div class="empty">Bạn chưa gieo quẻ nào.<br>Hãy chạm vào ống quẻ để bắt đầu nhé!</div>';return}history.forEach(h=>{const d=document.createElement('div');d.className='history-item';const date=new Date(h.at);d.innerHTML=`<div><b>Quẻ ${String(h.id).padStart(2,'0')}</b><div>${escapeHTML(h.text)}</div></div><small>${date.toLocaleDateString('vi-VN')}<br>${date.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</small>`;root.appendChild(d)})}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('clearHistory').addEventListener('click',()=>{if(!confirm('Xoá toàn bộ lịch sử gieo quẻ?'))return;history=[];localStorage.setItem('fortuneHistory','[]');renderHistory()});
-// Fireworks canvas
-const canvas=$('fireworks'),ctx=canvas.getContext('2d');let particles=[],raf=0;
-function resize(){const r=app.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-window.addEventListener('resize',resize);resize();
-function launchFireworks(){if(!fireworksOn)return;const w=app.clientWidth,h=app.clientHeight;for(let k=0;k<4;k++){const x=w*(.18+Math.random()*.64),y=h*(.15+Math.random()*.45),count=34;for(let i=0;i<count;i++){const a=Math.PI*2*i/count,v=1.1+Math.random()*2.5;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*20,max:75,size:1.2+Math.random()*2,hue:35+Math.random()*20})}}if(!raf)animateFireworks()}
-function animateFireworks(){ctx.clearRect(0,0,app.clientWidth,app.clientHeight);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue},100%,${58+Math.random()*20}%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(particles.length)raf=requestAnimationFrame(animateFireworks);else{cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,canvas.width,canvas.height)}}
-async function checkUpdate(){const status=$('updateStatus');status.textContent=navigator.onLine?'Đang kiểm tra phiên bản mới…':'Đang offline · sẽ kiểm tra khi có mạng';if(!('serviceWorker'in navigator)){status.textContent='Trình duyệt không hỗ trợ cập nhật offline.';return}try{const reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.update();status.textContent=reg.waiting?'Có bản cập nhật mới · tải lại trang để áp dụng.': 'Bạn đang dùng phiên bản mới nhất ('+VERSION+').';$('updateDot').style.display=reg.waiting?'block':'none'}else status.textContent='Service worker chưa được đăng ký.'}catch(e){status.textContent='Chưa thể kiểm tra cập nhật. Vui lòng thử lại khi có mạng.'}}
-$('checkUpdate').addEventListener('click',checkUpdate);
-$('versionText').textContent=VERSION;
-if('serviceWorker'in navigator && location.protocol!=='file:'){window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js');reg.addEventListener('updatefound',()=>{const w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){$('updateDot').style.display='block';$('updateStatus').textContent='Có phiên bản mới. Đóng/mở lại trang để cập nhật.'}})});checkUpdate()}catch(e){$('updateStatus').textContent='Không đăng ký được chế độ offline: '+e.message}})}
-window.addEventListener('online',checkUpdate);
-// Browsers may block autoplay until first user gesture; retry on first touch.
-window.addEventListener('load',()=>{if(musicOn){startMusic();setTimeout(()=>{if(!audioCtx||audioCtx.state==='suspended')$('musicBtn').style.opacity='.65'},500)}});
-['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{if(musicOn)startMusic()},{once:true}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic();else if(musicOn)startMusic()});
-})();
-</script>
+      const APP_VERSION = '1.2.0';
+      const ADMIN_PASSCODE = '1234';
+      const STORAGE_KEYS = {
+        FORTUNES: 'hai_que_fortunes_v1',
+        HISTORY: 'hai_que_history_v1',
+        PREFS: 'hai_que_prefs_v1'
+      };
+
+      const DEFAULT_FORTUNES = [
+        { id: 1, title: 'Quẻ 1', content: 'Nội dung A', weight: 30 },
+        { id: 2, title: 'Quẻ 2', content: 'Nội dung B', weight: 10 },
+        { id: 3, title: 'Quẻ 3', content: 'Nội dung C', weight: 10 },
+        { id: 4, title: 'Quẻ 4', content: 'Nội dung D', weight: 10 },
+        { id: 5, title: 'Quẻ 5', content: 'Nội dung E', weight: 10 },
+        { id: 6, title: 'Quẻ 6', content: 'Nội dung F', weight: 10 },
+        { id: 7, title: 'Quẻ 7', content: 'Nội dung G', weight: 10 },
+        { id: 8, title: 'Quẻ 8', content: 'Nội dung H', weight: 10 }
+      ];
+
+      // App State
+      let fortunes = loadFortunes();
+      let historyList = loadHistory();
+      let prefs = loadPrefs();
+      let isShaking = false;
+      let passcodeInput = '';
+      let clearConfirmPending = false;
+      let swRegistration = null;
+
+      // DOM References
+      const cylinderAssembly = document.getElementById('cylinderAssembly');
+      const sticksLayerGroup = document.getElementById('sticksLayerGroup');
+      const winnerAura = document.getElementById('winnerAura');
+      const fortuneTrigger = document.getElementById('fortuneTrigger');
+
+      const btnMusic = document.getElementById('btnMusic');
+      const iconMusicOn = document.getElementById('iconMusicOn');
+      const iconMusicOff = document.getElementById('iconMusicOff');
+      const btnHistory = document.getElementById('btnHistory');
+      const btnSettings = document.getElementById('btnSettings');
+      const updateBadgeDot = document.getElementById('updateBadgeDot');
+
+      const resultModal = document.getElementById('resultModal');
+      const resultStickName = document.getElementById('resultStickName');
+      const resultStickContent = document.getElementById('resultStickContent');
+      const resultTimestamp = document.getElementById('resultTimestamp');
+      const btnCloseResult = document.getElementById('btnCloseResult');
+      const btnAcceptFortune = document.getElementById('btnAcceptFortune');
+
+      const historyModal = document.getElementById('historyModal');
+      const historyListContainer = document.getElementById('historyListContainer');
+      const btnCloseHistory = document.getElementById('btnCloseHistory');
+      const btnClearHistory = document.getElementById('btnClearHistory');
+      const clearHistoryLabel = document.getElementById('clearHistoryLabel');
+
+      const settingsModal = document.getElementById('settingsModal');
+      const settingsModalTitle = document.getElementById('settingsModalTitle');
+      const btnCloseSettings = document.getElementById('btnCloseSettings');
+      const settingsMainView = document.getElementById('settingsMainView');
+      const settingsPasscodeView = document.getElementById('settingsPasscodeView');
+      const settingsFortuneEditorView = document.getElementById('settingsFortuneEditorView');
+
+      const toggleBgm = document.getElementById('toggleBgm');
+      const toggleSfx = document.getElementById('toggleSfx');
+      const toggleFireworks = document.getElementById('toggleFireworks');
+      const btnOpenPasscode = document.getElementById('btnOpenPasscode');
+      const versionDisplayLabel = document.getElementById('versionDisplayLabel');
+      const updateStatusText = document.getElementById('updateStatusText');
+      const btnCheckUpdate = document.getElementById('btnCheckUpdate');
+
+      const passcodeDots = document.getElementById('passcodeDots');
+      const passcodeErrorMsg = document.getElementById('passcodeErrorMsg');
+      const keypadGrid = document.getElementById('keypadGrid');
+      const btnPasscodeBack = document.getElementById('btnPasscodeBack');
+      const btnPasscodeDel = document.getElementById('btnPasscodeDel');
+
+      const fortuneEditorList = document.getElementById('fortuneEditorList');
+      const totalRateDisplay = document.getElementById('totalRateDisplay');
+      const btnResetDefaultFortunes = document.getElementById('btnResetDefaultFortunes');
+      const btnBackFromEditor = document.getElementById('btnBackFromEditor');
+      const btnSaveFortunes = document.getElementById('btnSaveFortunes');
+
+      const toastBanner = document.getElementById('toastBanner');
+
+      // Storage Helpers
+      function loadFortunes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.FORTUNES);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length === 8) return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_FORTUNES));
+      }
+
+      function saveFortunes(list) {
+        fortunes = list;
+        try {
+          localStorage.setItem(STORAGE_KEYS.FORTUNES, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function saveHistory(list) {
+        historyList = list;
+        try {
+          localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.PREFS);
+          if (raw) {
+            return Object.assign({ bgm: true, sfx: true, fireworks: true }, JSON.parse(raw));
+          }
+        } catch (e) {}
+        return { bgm: true, sfx: true, fireworks: true };
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.PREFS, JSON.stringify(prefs));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        toastBanner.textContent = msg;
+        toastBanner.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastBanner.classList.remove('show');
+        }, 2300);
+      }
+
+      // =========================================================================
+      // 1. RENDER 8 SEPARATE SVG PADDLE FORTUNE CARDS INSIDE HEXAGONAL BOX
+      // =========================================================================
+      const STICK_LAYOUTS = [
+        // Back row (cards 1-4): raised so the numbers stay visible. Gentle fan, kept inside the box walls.
+        { x: -40, y: -46, rot: -5,   z: 1, delay: '0.00s', shakeLift: 14, shakeRot: 2.2 },
+        { x: -13, y: -52, rot: -1.8, z: 1, delay: '0.06s', shakeLift: 17, shakeRot: -1.8 },
+        { x: 13,  y: -50, rot: 1.8,  z: 1, delay: '0.11s', shakeLift: 16, shakeRot: 2.0 },
+        { x: 40,  y: -44, rot: 5,    z: 1, delay: '0.03s', shakeLift: 13, shakeRot: -2.2 },
+        // Front row (cards 5-8): lower, same fan, never past the left/right wall
+        { x: -42, y: -2,  rot: -4,   z: 2, delay: '0.08s', shakeLift: 12, shakeRot: -2.0 },
+        { x: -14, y: -8,  rot: -1.5, z: 3, delay: '0.14s', shakeLift: 15, shakeRot: 1.8 },
+        { x: 14,  y: -6,  rot: 1.5,  z: 3, delay: '0.02s', shakeLift: 14, shakeRot: -1.8 },
+        { x: 42,  y: 0,   rot: 4,    z: 2, delay: '0.09s', shakeLift: 12, shakeRot: 2.0 }
+      ];
+
+      function renderEightStickSVGs() {
+        sticksLayerGroup.innerHTML = '';
+        STICK_LAYOUTS.forEach((cfg, idx) => {
+          const stickNumber = idx + 1;
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', '0 0 54 196');
+          svg.setAttribute('class', 'bamboo-stick-svg');
+          svg.setAttribute('id', `bambooStick-${idx}`);
+          svg.style.zIndex = String(cfg.z);
+          svg.style.setProperty('--base-x', `${cfg.x - 21}px`);
+          svg.style.setProperty('--base-y', `${cfg.y}px`);
+          svg.style.setProperty('--base-rot', `${cfg.rot}deg`);
+          svg.style.setProperty('--rattle-delay', cfg.delay);
+          svg.style.setProperty('--shake-lift', `${cfg.shakeLift}px`);
+          svg.style.setProperty('--shake-rot', `${cfg.shakeRot}deg`);
+          svg.style.setProperty('--shake-x', `${idx % 2 === 0 ? 2 : -2}px`);
+          svg.style.transform = `translateX(${cfg.x - 21}px) translateY(${cfg.y}px) rotate(${cfg.rot}deg)`;
+
+          svg.innerHTML = `
+            <defs>
+              <linearGradient id="paddleRed-${idx}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#DF1616"/>
+                <stop offset="65%" stop-color="#C90E0E"/>
+                <stop offset="100%" stop-color="#A60909"/>
+              </linearGradient>
+            </defs>
+            <!-- Red Paddle Card Silhouette with Notched Top Corners & Tapered Neck -->
+            <path d="M9 4 L45 4 L45 8 L49 8 L49 102 L37 124 L36 194 L18 194 L17 124 L5 102 L5 8 L9 8 Z"
+                  fill="url(#paddleRed-${idx})"
+                  stroke="#870606"
+                  stroke-width="1"/>
+            <!-- Crisp Inner Golden Border Frame with Rounded Tapered Base -->
+            <path d="M12 7.5 L42 7.5 L42 11 L45.5 11 L45.5 100.5 L34.2 120.5 Q27 126.5 19.8 120.5 L8.5 100.5 L8.5 11 L12 11 Z"
+                  fill="none"
+                  stroke="#FFD55A"
+                  stroke-width="1.35"
+                  stroke-linejoin="round"/>
+            <!-- Golden Medallion Circle -->
+            <circle cx="27" cy="34" r="12.5" fill="#FFD55A"/>
+            <!-- Bold Crimson Number (1 - 8) -->
+            <text x="27" y="40" text-anchor="middle" fill="#C90E0E" font-size="16.5" font-weight="900">${stickNumber}</text>
+          `;
+          sticksLayerGroup.appendChild(svg);
+        });
+      }
+
+      function resetStickPositions() {
+        winnerAura.classList.remove('active');
+        STICK_LAYOUTS.forEach((cfg, idx) => {
+          const el = document.getElementById(`bambooStick-${idx}`);
+          if (el) {
+            el.classList.remove('is-winner');
+            el.style.zIndex = String(cfg.z);
+            el.style.transform = `translateX(${cfg.x - 21}px) translateY(${cfg.y}px) rotate(${cfg.rot}deg)`;
+          }
+        });
+      }
+
+      // =========================================================================
+      // 2. WEB AUDIO API ENGINE (TET INSTRUMENTAL BGM + SHAKE SFX + REVEAL CHIME)
+      // Pure synthesis -> Zero lock-screen media notification, 100% offline!
+      // =========================================================================
+      let audioCtx = null;
+      let bgmTimer = null;
+      let bgmStep = 0;
+      let isBgmPlaying = false;
+
+      const TET_MELODY = [
+        { f: 523.25, d: 0.28 },
+        { f: 659.25, d: 0.28 },
+        { f: 783.99, d: 0.28 },
+        { f: 880.00, d: 0.42 },
+        { f: 783.99, d: 0.28 },
+        { f: 659.25, d: 0.28 },
+        { f: 587.33, d: 0.45 },
+        { f: 0,      d: 0.18 },
+        { f: 587.33, d: 0.28 },
+        { f: 659.25, d: 0.28 },
+        { f: 783.99, d: 0.28 },
+        { f: 1046.50, d: 0.46 },
+        { f: 880.00, d: 0.28 },
+        { f: 783.99, d: 0.28 },
+        { f: 659.25, d: 0.48 },
+        { f: 0,      d: 0.22 },
+        { f: 880.00, d: 0.28 },
+        { f: 783.99, d: 0.28 },
+        { f: 659.25, d: 0.28 },
+        { f: 587.33, d: 0.28 },
+        { f: 523.25, d: 0.36 },
+        { f: 587.33, d: 0.28 },
+        { f: 659.25, d: 0.44 },
+        { f: 523.25, d: 0.55 },
+        { f: 0,      d: 0.35 }
+      ];
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playPluckedNote(freq, duration) {
+        if (!prefs.bgm || !audioCtx || audioCtx.state !== 'running' || freq <= 0) return;
+
+        const now = audioCtx.currentTime;
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const subGain = audioCtx.createGain();
+        subGain.gain.setValueAtTime(0.22, now);
+
+        gainNode.gain.setValueAtTime(0.0001, now);
+        gainNode.gain.linearRampToValueAtTime(0.065, now + 0.018);
+        gainNode.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.45);
+
+        osc1.connect(gainNode);
+        osc2.connect(subGain);
+        subGain.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.5);
+        osc2.stop(now + duration + 0.5);
+      }
+
+      function scheduleNextBgmNote() {
+        if (!prefs.bgm) {
+          isBgmPlaying = false;
+          return;
+        }
+        isBgmPlaying = true;
+        const note = TET_MELODY[bgmStep % TET_MELODY.length];
+        bgmStep++;
+
+        if (audioCtx && audioCtx.state === 'running') {
+          playPluckedNote(note.f, note.d);
+        }
+
+        bgmTimer = setTimeout(scheduleNextBgmNote, note.d * 1000);
+      }
+
+      // Real instrumental track (bgm.mp3) decoded into Web Audio -> no lock-screen media controls.
+      // If the file cannot be loaded (e.g. opened via file://), fall back to the synthesized melody.
+      let bgmBuffer = null;
+      let bgmSource = null;
+      let bgmGainNode = null;
+      let bgmLoadState = 'idle'; // idle | loading | ready | failed
+      const BGM_VOLUME = 0.55;
+
+      function loadBgmBuffer() {
+        if (bgmLoadState !== 'idle' || !audioCtx) return Promise.resolve();
+        bgmLoadState = 'loading';
+        return fetch('./bgm.mp3')
+          .then((res) => {
+            if (!res.ok) throw new Error('bgm fetch failed');
+            return res.arrayBuffer();
+          })
+          .then((data) => new Promise((resolve, reject) => {
+            const p = audioCtx.decodeAudioData(data, resolve, reject);
+            if (p && typeof p.catch === 'function') p.catch(reject);
+          }))
+          .then((decoded) => {
+            bgmBuffer = decoded;
+            bgmLoadState = 'ready';
+          })
+          .catch(() => {
+            bgmLoadState = 'failed';
+          });
+      }
+
+      function playBgmBuffer() {
+        if (bgmSource || !bgmBuffer || !audioCtx) return;
+        const t = audioCtx.currentTime;
+        bgmGainNode = audioCtx.createGain();
+        bgmGainNode.gain.setValueAtTime(0.0001, t);
+        bgmGainNode.gain.linearRampToValueAtTime(BGM_VOLUME, t + 1.5);
+        bgmSource = audioCtx.createBufferSource();
+        bgmSource.buffer = bgmBuffer;
+        bgmSource.loop = true;
+        bgmSource.connect(bgmGainNode);
+        bgmGainNode.connect(audioCtx.destination);
+        bgmSource.start(0);
+        isBgmPlaying = true;
+      }
+
+      function stopBgmBuffer() {
+        if (!bgmSource || !audioCtx) return;
+        const src = bgmSource;
+        const g = bgmGainNode;
+        bgmSource = null;
+        bgmGainNode = null;
+        try {
+          const t = audioCtx.currentTime;
+          g.gain.cancelScheduledValues(t);
+          g.gain.setValueAtTime(Math.max(g.gain.value, 0.0001), t);
+          g.gain.linearRampToValueAtTime(0.0001, t + 0.35);
+          src.stop(t + 0.4);
+        } catch (e) {
+          try { src.stop(); } catch (e2) {}
+        }
+      }
+
+      function startBgm() {
+        ensureAudioContext();
+        updateMusicButtonsUI();
+        if (!prefs.bgm || !audioCtx) return;
+
+        if (bgmLoadState === 'ready') {
+          playBgmBuffer();
+        } else if (bgmLoadState === 'failed') {
+          if (!isBgmPlaying) scheduleNextBgmNote();
+        } else if (bgmLoadState === 'idle') {
+          loadBgmBuffer().then(() => {
+            if (prefs.bgm && !isBgmPlaying) startBgm();
+          });
+        }
+      }
+
+      function stopBgm() {
+        isBgmPlaying = false;
+        clearTimeout(bgmTimer);
+        stopBgmBuffer();
+        updateMusicButtonsUI();
+      }
+
+      // Pause all audio when the page goes to background / screen locks
+      document.addEventListener('visibilitychange', () => {
+        if (!audioCtx) return;
+        if (document.hidden) {
+          audioCtx.suspend().catch(() => {});
+        } else if (prefs.bgm || prefs.sfx) {
+          audioCtx.resume().catch(() => {});
+        }
+      });
+
+      function updateMusicButtonsUI() {
+        toggleBgm.checked = prefs.bgm;
+        if (prefs.bgm) {
+          iconMusicOn.classList.remove('hidden-view');
+          iconMusicOff.classList.add('hidden-view');
+        } else {
+          iconMusicOn.classList.add('hidden-view');
+          iconMusicOff.classList.remove('hidden-view');
+        }
+      }
+
+      function playBambooClack() {
+        if (!prefs.sfx) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== 'running') return;
+
+        const now = ctx.currentTime;
+        const pitch = 460 + Math.random() * 240;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(pitch * 0.55, now + 0.055);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+
+      function playRevealChime() {
+        if (!prefs.sfx) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== 'running') return;
+
+        const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+        notes.forEach((freq, i) => {
+          const start = ctx.currentTime + i * 0.075;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.13, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.85);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.9);
+        });
+      }
+
+      window.addEventListener('load', () => {
+        if (prefs.bgm) {
+          startBgm();
+        }
+      });
+
+      ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, () => {
+          if (prefs.bgm) {
+            ensureAudioContext();
+            if (!isBgmPlaying) startBgm();
+          }
+        }, { passive: true });
+      });
+
+      // =========================================================================
+      // 3. GOLDEN FIREWORKS CANVAS ENGINE
+      // =========================================================================
+      const fwCanvas = document.getElementById('fireworksCanvas');
+      const fwCtx = fwCanvas.getContext('2d');
+      let fwParticles = [];
+      let fwAutoTimer = null;
+
+      function resizeFireworksCanvas() {
+        const stage = document.getElementById('gameStage');
+        fwCanvas.width = stage.clientWidth;
+        fwCanvas.height = stage.clientHeight;
+      }
+      window.addEventListener('resize', resizeFireworksCanvas);
+      resizeFireworksCanvas();
+
+      function spawnFireworkBurst(x, y) {
+        if (!prefs.fireworks) return;
+        const colors = ['#FFF2B2', '#FFD369', '#FFA726', '#FF6B4A', '#FFE082'];
+        const count = 34;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+          const speed = 1.4 + Math.random() * 2.8;
+          fwParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.012,
+            size: 1.8 + Math.random() * 2,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      function animateFireworks() {
+        fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+        if (prefs.fireworks && fwParticles.length > 0) {
+          for (let i = fwParticles.length - 1; i >= 0; i--) {
+            const p = fwParticles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.032;
+            p.vx *= 0.985;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0) {
+              fwParticles.splice(i, 1);
+              continue;
+            }
+
+            fwCtx.save();
+            fwCtx.globalAlpha = p.alpha;
+            fwCtx.fillStyle = p.color;
+            fwCtx.shadowBlur = 8;
+            fwCtx.shadowColor = p.color;
+            fwCtx.beginPath();
+            fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            fwCtx.fill();
+            fwCtx.restore();
+          }
+        }
+        requestAnimationFrame(animateFireworks);
+      }
+      requestAnimationFrame(animateFireworks);
+
+      function startPeriodicFireworks() {
+        clearInterval(fwAutoTimer);
+        fwAutoTimer = setInterval(() => {
+          if (!prefs.fireworks || document.hidden) return;
+          const x = fwCanvas.width * (0.18 + Math.random() * 0.64);
+          const y = fwCanvas.height * (0.12 + Math.random() * 0.28);
+          spawnFireworkBurst(x, y);
+        }, 2800);
+      }
+      startPeriodicFireworks();
+
+      function launchCelebrationSalvo() {
+        if (!prefs.fireworks) return;
+        const spots = [
+          [0.24, 0.22],
+          [0.76, 0.20],
+          [0.35, 0.34],
+          [0.68, 0.32]
+        ];
+        spots.forEach((pt, idx) => {
+          setTimeout(() => {
+            spawnFireworkBurst(fwCanvas.width * pt[0], fwCanvas.height * pt[1]);
+          }, idx * 240);
+        });
+      }
+
+      // =========================================================================
+      // 4. WEIGHTED FORTUNE SELECTION & 4-SECOND SHAKE MECHANISM
+      // =========================================================================
+      function pickWeightedFortune() {
+        const valid = fortunes.filter((f) => Number(f.weight) > 0);
+        const pool = valid.length > 0 ? valid : fortunes;
+        const totalWeight = pool.reduce((sum, item) => sum + Number(item.weight || 0), 0);
+
+        if (totalWeight <= 0) {
+          const randIdx = Math.floor(Math.random() * pool.length);
+          return { fortune: pool[randIdx], stickVisualIndex: randIdx };
+        }
+
+        let r = Math.random() * totalWeight;
+        for (let i = 0; i < pool.length; i++) {
+          r -= Number(pool[i].weight);
+          if (r <= 0) {
+            const visualIdx = fortunes.findIndex((x) => x.id === pool[i].id);
+            return { fortune: pool[i], stickVisualIndex: visualIdx >= 0 ? visualIdx : i };
+          }
+        }
+        return { fortune: pool[0], stickVisualIndex: 0 };
+      }
+
+      function formatCurrentDateTime() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(now.getHours())}:${pad(now.getMinutes())} - ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+      }
+
+      function handleShakeTube() {
+        if (isShaking) return;
+        isShaking = true;
+
+        ensureAudioContext();
+        if (prefs.bgm && !isBgmPlaying) startBgm();
+
+        resetStickPositions();
+        cylinderAssembly.classList.add('is-shaking');
+
+        playBambooClack();
+        const clackInterval = setInterval(() => {
+          playBambooClack();
+        }, 165);
+
+        setTimeout(() => {
+          clearInterval(clackInterval);
+          cylinderAssembly.classList.remove('is-shaking');
+
+          const { fortune, stickVisualIndex } = pickWeightedFortune();
+          const winningStickEl = document.getElementById(`bambooStick-${stickVisualIndex}`);
+
+          if (winningStickEl) {
+            winningStickEl.classList.add('is-winner');
+          }
+          winnerAura.classList.add('active');
+          playRevealChime();
+          launchCelebrationSalvo();
+
+          const timeStr = formatCurrentDateTime();
+
+          const newRecord = {
+            id: Date.now(),
+            title: fortune.title,
+            content: fortune.content,
+            timestamp: timeStr
+          };
+          historyList.unshift(newRecord);
+          saveHistory(historyList);
+
+          setTimeout(() => {
+            resultStickName.textContent = fortune.title;
+            resultStickContent.textContent = fortune.content;
+            resultTimestamp.textContent = `Thời gian gieo quẻ: ${timeStr}`;
+            resultModal.classList.add('open');
+
+            isShaking = false;
+          }, 900);
+        }, 4000);
+      }
+
+      fortuneTrigger.addEventListener('click', handleShakeTube);
+      fortuneTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleShakeTube();
+        }
+      });
+
+      function closeResultModal() {
+        resultModal.classList.remove('open');
+        resetStickPositions();
+      }
+      btnCloseResult.addEventListener('click', closeResultModal);
+      btnAcceptFortune.addEventListener('click', closeResultModal);
+
+      // =========================================================================
+      // 5. HISTORY MODAL
+      // =========================================================================
+      function renderHistoryModal() {
+        clearConfirmPending = false;
+        clearHistoryLabel.textContent = 'Xóa Toàn Bộ Lịch Sử';
+
+        if (!historyList.length) {
+          historyListContainer.innerHTML = '<div class="history-empty">Chưa có lịch sử gieo quẻ nào. Hãy chạm vào hộp quẻ để đón lộc đầu năm!</div>';
+          btnClearHistory.style.display = 'none';
+          return;
+        }
+
+        btnClearHistory.style.display = 'flex';
+        historyListContainer.innerHTML = historyList.map((item) => `
+          <div class="history-item">
+            <div class="history-item-head">
+              <span class="history-stick-tag">${escapeHtml(item.title)}</span>
+              <span class="history-date">${escapeHtml(item.timestamp)}</span>
+            </div>
+            <div class="history-text">${escapeHtml(item.content)}</div>
+          </div>
+        `).join('');
+      }
+
+      btnHistory.addEventListener('click', () => {
+        renderHistoryModal();
+        historyModal.classList.add('open');
+      });
+
+      btnCloseHistory.addEventListener('click', () => {
+        historyModal.classList.remove('open');
+      });
+
+      btnClearHistory.addEventListener('click', () => {
+        if (!clearConfirmPending) {
+          clearConfirmPending = true;
+          clearHistoryLabel.textContent = 'Chạm lần nữa để xác nhận xóa';
+          return;
+        }
+        saveHistory([]);
+        renderHistoryModal();
+        showToast('Đã xóa lịch sử gieo quẻ');
+      });
+
+      // =========================================================================
+      // 6. SETTINGS MODAL & PASSCODE (1234) PROTECTED FORTUNE EDITOR
+      // =========================================================================
+      function showSettingsView(viewName) {
+        settingsMainView.classList.add('hidden-view');
+        settingsPasscodeView.classList.add('hidden-view');
+        settingsFortuneEditorView.classList.add('hidden-view');
+
+        if (viewName === 'main') {
+          settingsModalTitle.textContent = 'Cài Đặt Trò Chơi';
+          settingsMainView.classList.remove('hidden-view');
+        } else if (viewName === 'passcode') {
+          settingsModalTitle.textContent = 'Xác Thực Mật Khẩu';
+          passcodeInput = '';
+          passcodeErrorMsg.textContent = '';
+          updatePasscodeDots();
+          settingsPasscodeView.classList.remove('hidden-view');
+        } else if (viewName === 'editor') {
+          settingsModalTitle.textContent = 'Cài Đặt 8 Quẻ & Tỉ Lệ';
+          renderFortuneEditor();
+          settingsFortuneEditorView.classList.remove('hidden-view');
+        }
+      }
+
+      btnSettings.addEventListener('click', () => {
+        toggleBgm.checked = prefs.bgm;
+        toggleSfx.checked = prefs.sfx;
+        toggleFireworks.checked = prefs.fireworks;
+        versionDisplayLabel.textContent = `Phiên bản hiện tại: v${APP_VERSION}`;
+        showSettingsView('main');
+        settingsModal.classList.add('open');
+      });
+
+      btnCloseSettings.addEventListener('click', () => {
+        settingsModal.classList.remove('open');
+      });
+
+      btnMusic.addEventListener('click', () => {
+        prefs.bgm = !prefs.bgm;
+        savePrefs();
+        if (prefs.bgm) {
+          startBgm();
+          showToast('Đã bật nhạc nền Tết');
+        } else {
+          stopBgm();
+          showToast('Đã tắt nhạc nền');
+        }
+      });
+
+      toggleBgm.addEventListener('change', () => {
+        prefs.bgm = toggleBgm.checked;
+        savePrefs();
+        if (prefs.bgm) startBgm();
+        else stopBgm();
+      });
+
+      toggleSfx.addEventListener('change', () => {
+        prefs.sfx = toggleSfx.checked;
+        savePrefs();
+      });
+
+      toggleFireworks.addEventListener('change', () => {
+        prefs.fireworks = toggleFireworks.checked;
+        savePrefs();
+        if (!prefs.fireworks) {
+          fwParticles = [];
+          fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+        }
+      });
+
+      btnOpenPasscode.addEventListener('click', () => {
+        showSettingsView('passcode');
+      });
+
+      btnPasscodeBack.addEventListener('click', () => {
+        showSettingsView('main');
+      });
+
+      btnPasscodeDel.addEventListener('click', () => {
+        if (passcodeInput.length > 0) {
+          passcodeInput = passcodeInput.slice(0, -1);
+          passcodeErrorMsg.textContent = '';
+          updatePasscodeDots();
+        }
+      });
+
+      function updatePasscodeDots() {
+        const dots = passcodeDots.querySelectorAll('.passcode-dot');
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('filled', idx < passcodeInput.length);
+        });
+      }
+
+      keypadGrid.addEventListener('click', (e) => {
+        const keyBtn = e.target.closest('[data-key]');
+        if (!keyBtn) return;
+        if (passcodeInput.length >= 4) return;
+
+        passcodeInput += keyBtn.getAttribute('data-key');
+        updatePasscodeDots();
+
+        if (passcodeInput.length === 4) {
+          if (passcodeInput === ADMIN_PASSCODE) {
+            setTimeout(() => showSettingsView('editor'), 160);
+          } else {
+            passcodeErrorMsg.textContent = 'Mật khẩu không chính xác. Vui lòng thử lại.';
+            passcodeDots.classList.remove('shake-error');
+            void passcodeDots.offsetWidth;
+            passcodeDots.classList.add('shake-error');
+            setTimeout(() => {
+              passcodeInput = '';
+              updatePasscodeDots();
+            }, 420);
+          }
+        }
+      });
+
+      function updateTotalRateUI() {
+        const rateInputs = fortuneEditorList.querySelectorAll('.rate-input');
+        let sum = 0;
+        rateInputs.forEach((inp) => {
+          sum += Math.max(0, Number(inp.value) || 0);
+        });
+        totalRateDisplay.textContent = `${sum}%`;
+        if (sum === 100) {
+          totalRateDisplay.className = 'rate-total-ok';
+        } else {
+          totalRateDisplay.className = 'rate-total-warn';
+        }
+      }
+
+      function renderFortuneEditor() {
+        fortuneEditorList.innerHTML = fortunes.map((item, idx) => `
+          <div class="fortune-edit-item" data-idx="${idx}">
+            <div class="fortune-edit-top">
+              <span class="fortune-index-badge">#${idx + 1}</span>
+              <input type="text" class="input-field title-input" value="${escapeAttr(item.title)}" placeholder="Tên quẻ" />
+              <div class="rate-input-wrap">
+                <input type="number" min="0" max="100" step="1" class="input-field rate-input" value="${Number(item.weight)}" />
+                <span style="font-weight:800; font-size:13px; color:#7D0606;">%</span>
+              </div>
+            </div>
+            <input type="text" class="input-field content-input" value="${escapeAttr(item.content)}" placeholder="Nội dung hiển thị khi trúng quẻ" />
+          </div>
+        `).join('');
+
+        fortuneEditorList.querySelectorAll('.rate-input').forEach((inp) => {
+          inp.addEventListener('input', updateTotalRateUI);
+        });
+        updateTotalRateUI();
+      }
+
+      btnResetDefaultFortunes.addEventListener('click', () => {
+        saveFortunes(JSON.parse(JSON.stringify(DEFAULT_FORTUNES)));
+        renderFortuneEditor();
+        showToast('Đã khôi phục 8 quẻ mặc định');
+      });
+
+      btnBackFromEditor.addEventListener('click', () => {
+        showSettingsView('main');
+      });
+
+      btnSaveFortunes.addEventListener('click', () => {
+        const rows = fortuneEditorList.querySelectorAll('.fortune-edit-item');
+        const updated = [];
+        let total = 0;
+
+        rows.forEach((row, idx) => {
+          const title = row.querySelector('.title-input').value.trim() || `Quẻ ${idx + 1}`;
+          const content = row.querySelector('.content-input').value.trim() || `Nội dung quẻ ${idx + 1}`;
+          const weight = Math.max(0, Number(row.querySelector('.rate-input').value) || 0);
+          total += weight;
+          updated.push({ id: idx + 1, title, content, weight });
+        });
+
+        if (total <= 0) {
+          showToast('Tổng tỉ lệ phải lớn hơn 0%');
+          return;
+        }
+
+        saveFortunes(updated);
+        showToast('Đã lưu cài đặt quẻ và tỉ lệ');
+        showSettingsView('main');
+      });
+
+      // =========================================================================
+      // 7. OFFLINE SERVICE WORKER & AUTO VERSION CHECK / UPDATE
+      // =========================================================================
+      async function checkForNewVersion(isManual = false) {
+        updateStatusText.textContent = 'Đang kiểm tra phiên bản mới...';
+        try {
+          if (swRegistration) {
+            await swRegistration.update();
+          }
+          const resp = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (resp.ok) {
+            const remote = await resp.json();
+            if (remote && remote.version && remote.version !== APP_VERSION) {
+              updateBadgeDot.classList.add('visible');
+              updateStatusText.textContent = `Phát hiện bản mới v${remote.version} - Đang cập nhật...`;
+              showToast(`Đang cập nhật lên phiên bản v${remote.version}...`);
+
+              if (swRegistration && swRegistration.waiting) {
+                swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+              }
+              setTimeout(() => {
+                window.location.reload();
+              }, 1100);
+              return;
+            }
+          }
+          updateBadgeDot.classList.remove('visible');
+          updateStatusText.textContent = navigator.onLine
+            ? `Đã cập nhật bản mới nhất (v${APP_VERSION})`
+            : `Đang chạy chế độ Offline (v${APP_VERSION})`;
+          if (isManual) {
+            showToast(`Bạn đang dùng phiên bản mới nhất v${APP_VERSION}`);
+          }
+        } catch (err) {
+          updateStatusText.textContent = `Đang chạy chế độ Offline (v${APP_VERSION})`;
+          if (isManual) {
+            showToast('Đang ở chế độ Offline, dữ liệu đã được lưu sẵn');
+          }
+        }
+      }
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', async () => {
+          try {
+            swRegistration = await navigator.serviceWorker.register('./sw.js');
+            swRegistration.addEventListener('updatefound', () => {
+              const newWorker = swRegistration.installing;
+              if (newWorker) {
+                newWorker.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    updateBadgeDot.classList.add('visible');
+                    updateStatusText.textContent = 'Có bản cập nhật mới, đang tải lại...';
+                    newWorker.postMessage({ type: 'SKIP_WAITING' });
+                  }
+                });
+              }
+            });
+
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+              window.location.reload();
+            });
+          } catch (e) {}
+          checkForNewVersion(false);
+        });
+      } else {
+        window.addEventListener('load', () => checkForNewVersion(false));
+      }
+
+      window.addEventListener('online', () => checkForNewVersion(false));
+      btnCheckUpdate.addEventListener('click', () => checkForNewVersion(true));
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeAttr(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      renderEightStickSVGs();
+      updateMusicButtonsUI();
+    })();
+  </script>
 </body>
 </html>
