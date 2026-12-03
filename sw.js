@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'hai-que-binh-an-v1.3.4';
+const CACHE_VERSION = 'hai-que-binh-an-v1.3.5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,6 @@ const CORE_ASSETS = [
   './version.json'
 ];
 
-// Files that must always be fresh when online (so updates are never stuck on an old copy)
 function isFreshFirst(url, request) {
   return request.mode === 'navigate' ||
     url.pathname.endsWith('/index.html') ||
@@ -24,7 +23,6 @@ function isFreshFirst(url, request) {
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION).then((cache) =>
-      // cache:'reload' skips the browser HTTP cache, so a new version never stores old files
       Promise.all(CORE_ASSETS.map((asset) =>
         fetch(new Request(asset, { cache: 'reload' })).then((res) => {
           if (!res || !res.ok) throw new Error('precache failed: ' + asset);
@@ -56,7 +54,6 @@ self.addEventListener('fetch', (event) => {
   const isFont = reqUrl.hostname.includes('fonts.googleapis.com') || reqUrl.hostname.includes('fonts.gstatic.com');
   if (reqUrl.origin !== location.origin && !isFont) return;
 
-  // Network-first for the app shell and version info, cache as offline fallback
   if (reqUrl.origin === location.origin && isFreshFirst(reqUrl, event.request)) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' })
@@ -76,7 +73,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for big static files (images, music, fonts)
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
       if (cachedResponse) return cachedResponse;

@@ -1,5 +1,5 @@
 {
-  "version": "1.3.4",
+  "version": "1.3.5",
   "releaseDate": "2026-12-03",
-  "description": "Can chinh lai icon app can doi giua tam va loai bo thanh mau vang cat ngang day man hinh iPhone"
+  "description": "Fix triet de nen tran full man hinh iOS PWA (100lvh/object-fit cover) va mo khoa am thanh Web Audio API ngay cu cham dau tien"
 }

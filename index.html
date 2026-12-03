@@ -34,31 +34,40 @@
     }
 
     html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
       height: 100%;
+      min-height: 100lvh;
       overflow: hidden;
-      background-color: #9b0707;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background-color: #f6e3ba;
       user-select: none;
       -webkit-user-select: none;
+      overscroll-behavior: none;
     }
 
     /* Main portrait stage preserving exact 852x1846 artwork proportions */
     :root { --app-h: 100dvh; }
     .game-stage {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      min-height: 100dvh;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100lvh;
       overflow: hidden;
-      background-color: #9e0b0b;
-      box-shadow: 0 0 50px rgba(0, 0, 0, 0.65);
+      background-color: #f6e3ba;
     }
 
     @media (min-width: 541px) {
+      body {
+        background-color: #5c0404;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
       .game-stage {
         position: relative;
         inset: auto;
@@ -67,38 +76,28 @@
         min-height: 0;
         aspect-ratio: 852 / 1846;
         max-width: 100vw;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.65);
       }
     }
 
-    /* Static locked background layer - zero movement, zero filter, zero scaling */
+    /* Full-bleed static background image (zero gaps on iOS standalone PWA) */
     .bg-static-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      background-image: url('./bg.png');
-      background-position: center center;
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
       pointer-events: none;
       z-index: 1;
-      transform: none !important;
-      animation: none !important;
-      transition: none !important;
+      overflow: hidden;
     }
 
-    @media (max-width: 540px) {
-      html, body {
-        background-color: #9b0707;
-        background-image: url('./bg.png');
-        background-size: cover;
-        background-position: center center;
-        background-repeat: no-repeat;
-      }
-      .bg-static-layer {
-        background-size: cover;
-        background-position: center center;
-      }
+    .bg-static-layer img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      pointer-events: none;
     }
 
     /* Fireworks canvas layer */
@@ -1060,7 +1059,7 @@
 <body>
   <div class="game-stage" id="gameStage">
     <!-- 1. Static Untouched Background Layer -->
-    <div class="bg-static-layer" aria-hidden="true"></div>
+    <div class="bg-static-layer" aria-hidden="true"><img src="./bg.png" alt="" draggable="false" /></div>
 
     <!-- 2. Golden Fireworks Overlay Canvas -->
     <canvas id="fireworksCanvas"></canvas>
@@ -1487,7 +1486,7 @@
 
               <div class="setting-row">
                 <div>
-                  <div class="setting-label" id="versionDisplayLabel">Phiên bản hiện tại: v1.3.3</div>
+                  <div class="setting-label" id="versionDisplayLabel">Phiên bản hiện tại: v1.3.5</div>
                   <div class="setting-sub" id="updateStatusText">Sẵn sàng hoạt động Offline</div>
                 </div>
               </div>
@@ -1575,7 +1574,7 @@
     (function () {
       'use strict';
 
-      const APP_VERSION = '1.3.4';
+      const APP_VERSION = '1.3.5';
       const ADMIN_PASSCODE = '1234';
       const STORAGE_KEYS = {
         FORTUNES: 'hai_que_fortunes_v1',
@@ -1833,17 +1832,41 @@
         { f: 0,      d: 0.35 }
       ];
 
+      let rawBgmArrayBuffer = null;
+      // Pre-fetch bgm.mp3 immediately on boot so it is already in memory before the user's first tap
+      fetch('./bgm.mp3')
+        .then((r) => (r.ok ? r.arrayBuffer() : null))
+        .then((buf) => {
+          if (buf) rawBgmArrayBuffer = buf;
+        })
+        .catch(() => {});
+
       function ensureAudioContext() {
         if (!audioCtx) {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (AudioContextClass) {
             audioCtx = new AudioContextClass();
-            // iOS: 'ambient' = background sound, no lock-screen / Now Playing widget
             try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {}
           }
         }
         if (audioCtx && audioCtx.state !== 'running' && audioCtx.state !== 'closed' && !document.hidden) {
-          audioCtx.resume().catch(() => {});
+          // Play a 1-sample silent buffer synchronously to force iOS WebKit to unlock hardware audio immediately
+          try {
+            const silentBuf = audioCtx.createBuffer(1, 1, 22050);
+            const silentSrc = audioCtx.createBufferSource();
+            silentSrc.buffer = silentBuf;
+            silentSrc.connect(audioCtx.destination);
+            silentSrc.start(0);
+          } catch (e) {}
+          audioCtx.resume().then(() => {
+            if (prefs.bgm && !ytModeActive()) {
+              if (bgmLoadState === 'ready' && !bgmSource) {
+                playBgmBuffer();
+              } else if (bgmLoadState === 'failed' && !isBgmPlaying) {
+                scheduleNextBgmNote();
+              }
+            }
+          }).catch(() => {});
         }
         return audioCtx;
       }
@@ -1907,11 +1930,13 @@
       function loadBgmBuffer() {
         if (bgmLoadState !== 'idle' || !audioCtx) return Promise.resolve();
         bgmLoadState = 'loading';
-        return fetch('./bgm.mp3')
-          .then((res) => {
-            if (!res.ok) throw new Error('bgm fetch failed');
-            return res.arrayBuffer();
-          })
+        const dataPromise = rawBgmArrayBuffer
+          ? Promise.resolve(rawBgmArrayBuffer.slice(0))
+          : fetch('./bgm.mp3').then((res) => {
+              if (!res.ok) throw new Error('bgm fetch failed');
+              return res.arrayBuffer();
+            });
+        return dataPromise
           .then((data) => new Promise((resolve, reject) => {
             const p = audioCtx.decodeAudioData(data, resolve, reject);
             if (p && typeof p.catch === 'function') p.catch(reject);
@@ -2313,7 +2338,7 @@
       // music idempotently: if it is already playing nothing happens, if it was blocked it starts now.
       window.addEventListener('load', () => { if (prefs.bgm) startBgm(); });
       window.addEventListener('pageshow', () => { if (prefs.bgm) startBgm(); });
-      ['pointerup', 'touchend', 'click', 'keydown'].forEach((evt) => {
+      ['touchstart', 'pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((evt) => {
         window.addEventListener(evt, () => {
           ensureAudioContext();
           if (prefs.bgm) startBgm();
