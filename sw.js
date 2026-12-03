@@ -1,9 +1,12 @@
-const CACHE_VERSION = 'hai-que-binh-an-v1.2.0';
+const CACHE_VERSION = 'hai-que-binh-an-v1.3.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './bg.png',
   './bgm.mp3',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
   './manifest.json',
   './version.json'
 ];
@@ -33,7 +36,12 @@ self.addEventListener('message', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
+
+  // Let the browser handle other sites (YouTube API/player/thumbnails, Google APIs) natively.
+  const isFont = reqUrl.hostname.includes('fonts.googleapis.com') || reqUrl.hostname.includes('fonts.gstatic.com');
+  if (reqUrl.origin !== location.origin && !isFont) return;
 
   if (reqUrl.pathname.endsWith('version.json')) {
     event.respondWith(

@@ -8,6 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Hái Quẻ Bình An - Đón Ngàn Lộc Tết</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -96,87 +98,68 @@
       z-index: 2;
     }
 
-    /* Bottom dock: Music / History / Settings (iOS app-icon style) */
+    /* Bottom dock: round red buttons, white icons, gold pill */
     .bottom-dock {
       position: absolute;
       left: 50%;
-      bottom: max(14px, calc(env(safe-area-inset-bottom) + 6px));
+      bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px));
       transform: translateX(-50%);
       z-index: 20;
       display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      padding: 10px 20px 8px;
-      border-radius: 28px;
-      background: rgba(72, 4, 4, 0.46);
-      -webkit-backdrop-filter: blur(14px) saturate(1.4);
-      backdrop-filter: blur(14px) saturate(1.4);
-      border: 1px solid rgba(255, 211, 105, 0.38);
-      box-shadow: 0 8px 22px rgba(30, 2, 2, 0.45), inset 0 1px 0 rgba(255, 240, 184, 0.25);
+      align-items: center;
+      gap: 16px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 233, 150, 0.92) 0%, rgba(255, 201, 70, 0.9) 100%);
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 22px rgba(60, 4, 4, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.6);
     }
 
     .dock-item {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      min-width: 58px;
-      background: none;
+      width: 56px;
+      height: 56px;
+      padding: 0;
       border: 0;
+      background: none;
       cursor: pointer;
-      color: var(--gold-light);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      border-radius: 50%;
     }
 
     .dock-icon {
       position: relative;
-      width: 52px;
-      height: 52px;
-      border-radius: 23%;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+      background: linear-gradient(180deg, #ff6b5c 0%, #e02020 55%, #b50f0f 100%);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 3px 8px rgba(120, 8, 8, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.35);
       transition: transform 0.16s ease, filter 0.16s ease;
     }
 
     .dock-item:active .dock-icon {
       transform: scale(0.9);
-      filter: brightness(0.9);
+      filter: brightness(0.92);
     }
 
     .dock-icon svg {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       display: block;
     }
 
-    .dock-icon.icon-music {
-      background: linear-gradient(160deg, #e53030 0%, #a30d0d 100%);
-    }
-
-    .dock-icon.icon-history {
-      background: linear-gradient(160deg, #ffc94d 0%, #e08a12 100%);
-    }
-
-    /* iOS Settings app look: silver squircle + dark gear */
-    .dock-icon.icon-settings {
-      background: linear-gradient(160deg, #d9dadf 0%, #8e8f96 100%);
-    }
-
     .dock-icon.icon-settings svg {
-      width: 38px;
-      height: 38px;
+      width: 33px;
+      height: 33px;
     }
 
     .update-dot {
       position: absolute;
-      top: -4px;
-      right: -4px;
+      top: -2px;
+      right: -2px;
       width: 13px;
       height: 13px;
       border-radius: 50%;
@@ -233,6 +216,81 @@
       58%  { transform: rotate(-7deg) translateY(-8px); }
       78%  { transform: rotate(8.5deg) translateY(-3px); }
       100% { transform: rotate(0deg) translateY(0px); }
+    }
+
+    /* Light effects while the box is shaking */
+    .shake-glow {
+      position: absolute;
+      left: 50%;
+      bottom: 30px;
+      width: 330px;
+      height: 330px;
+      margin-left: -165px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 233, 130, 0.9) 0%, rgba(255, 190, 60, 0.45) 36%, rgba(255, 160, 40, 0) 70%);
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .cylinder-assembly.is-shaking .shake-glow {
+      animation: glowPulse 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from { opacity: 0.45; transform: scale(0.85); }
+      to   { opacity: 1;    transform: scale(1.08); }
+    }
+
+    .shake-shine {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      width: 196px;
+      height: 235px;
+      margin-left: -98px;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      clip-path: polygon(11% 28.3%, 32% 36.7%, 68% 36.7%, 89% 28.3%, 89% 85.8%, 68% 94.2%, 32% 94.2%, 11% 85.8%);
+      background: linear-gradient(105deg, rgba(255, 246, 200, 0) 38%, rgba(255, 246, 200, 0.8) 50%, rgba(255, 246, 200, 0) 62%);
+      background-size: 300% 100%;
+      background-position: 120% 0;
+    }
+
+    .cylinder-assembly.is-shaking .shake-shine {
+      opacity: 1;
+      animation: shineSweep 0.62s linear infinite;
+    }
+
+    @keyframes shineSweep {
+      from { background-position: 120% 0; }
+      to   { background-position: -20% 0; }
+    }
+
+    .cylinder-assembly.is-shaking .tube-front-layer {
+      filter: drop-shadow(0 0 14px rgba(255, 214, 90, 0.95)) drop-shadow(0 12px 18px rgba(48, 2, 2, 0.5));
+    }
+
+    .spark {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      background: #fff6c8;
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    }
+
+    .cylinder-assembly.is-shaking .spark {
+      animation: twinkle 0.6s ease-in-out infinite;
+      animation-delay: var(--d, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+      50%      { opacity: 1; transform: scale(1.15) rotate(45deg); }
     }
 
     /* Layer 1: Back Inner Walls of Hexagonal Fortune Box */
@@ -333,6 +391,97 @@
       pointer-events: none;
       filter: drop-shadow(0 12px 18px rgba(48, 2, 2, 0.62));
     }
+
+    /* Settings tabs (iOS segmented style) */
+    .settings-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: rgba(150, 11, 11, 0.1);
+    }
+
+    .settings-tab {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 9px 4px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #7d0606;
+      cursor: pointer;
+      line-height: 1.15;
+    }
+
+    .settings-tab.active {
+      background: linear-gradient(180deg, #b81212, #7d0606);
+      color: #ffe9a8;
+      box-shadow: 0 2px 6px rgba(125, 6, 6, 0.35);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* YouTube music picker */
+    .src-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .src-row input { width: 18px; height: 18px; accent-color: #b81212; flex-shrink: 0; }
+    .src-row small { font-weight: 500; color: #8a5a2b; }
+
+    .yt-row { display: flex; gap: 8px; margin: 8px 0; }
+    .yt-row input[type="text"], .yt-row input[type="search"], .yt-row input[type="password"] {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #d99426;
+      background: #fffdf6;
+      font-size: 14px;
+      color: var(--text-dark);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .yt-btn {
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold-main);
+      background: linear-gradient(180deg, #b81212, #7d0606);
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .yt-status { font-size: 12px; color: #8a5a2b; min-height: 16px; margin: 2px 0 6px; }
+    .yt-subtitle { font-size: 12px; font-weight: 800; color: #7d0606; text-transform: uppercase; margin: 10px 0 4px; letter-spacing: 0.4px; }
+    .yt-list { display: flex; flex-direction: column; gap: 6px; }
+    .yt-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px;
+      border-radius: 10px;
+      background: #fff9eb;
+      border: 1px solid #ebc77a;
+    }
+    .yt-item img { width: 56px; height: 42px; border-radius: 6px; object-fit: cover; background: #e8d3a0; flex-shrink: 0; }
+    .yt-item-text { flex: 1; min-width: 0; }
+    .yt-item-title { font-size: 12.5px; font-weight: 700; color: var(--text-dark); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .yt-item-sub { font-size: 11px; color: #8a5a2b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .yt-item input[type="checkbox"] { width: 22px; height: 22px; accent-color: #b81212; flex-shrink: 0; }
+    .yt-remove { width: 26px; height: 26px; border-radius: 50%; border: 0; background: #f3d9a8; color: #7d0606; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+    .yt-empty { font-size: 12px; color: #8a5a2b; padding: 4px 2px; }
+    details.yt-key { margin-top: 10px; font-size: 12.5px; color: var(--text-dark); }
+    details.yt-key summary { font-weight: 700; cursor: pointer; padding: 4px 0; }
 
     /* Modal Backdrop & Cards */
     .modal-overlay {
@@ -908,53 +1057,51 @@
       <button class="dock-item" id="btnMusic" type="button" aria-label="Bật tắt nhạc nền">
         <span class="dock-icon icon-music">
           <svg id="iconMusicOn" viewBox="0 0 24 24" fill="none">
-            <path d="M9 17.5V6.2L19 4V15.3" stroke="#FFF0B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="6.5" cy="17.5" r="2.8" fill="#FFF0B8"/>
-            <circle cx="16.5" cy="15.3" r="2.8" fill="#FFF0B8"/>
+            <path d="M9 17.5V6.2L19 4V15.3" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6.5" cy="17.5" r="2.9" fill="#fff"/>
+            <circle cx="16.5" cy="15.3" r="2.9" fill="#fff"/>
           </svg>
           <svg id="iconMusicOff" class="hidden-view" viewBox="0 0 24 24" fill="none">
-            <path d="M9 17.5V6.2L19 4V15.3" stroke="#FFF0B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
-            <circle cx="6.5" cy="17.5" r="2.6" fill="#FFF0B8" opacity="0.55"/>
-            <circle cx="16.5" cy="15.3" r="2.6" fill="#FFF0B8" opacity="0.55"/>
-            <line x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M9 17.5V6.2L19 4V15.3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+            <circle cx="6.5" cy="17.5" r="2.7" fill="#fff" opacity="0.6"/>
+            <circle cx="16.5" cy="15.3" r="2.7" fill="#fff" opacity="0.6"/>
+            <line x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
           </svg>
         </span>
-        <span>Nhạc</span>
       </button>
 
       <button class="dock-item" id="btnHistory" type="button" aria-label="Lịch sử gieo quẻ">
         <span class="dock-icon icon-history">
           <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="8.2" stroke="#fff" stroke-width="2.2"/>
-            <path d="M12 7.6V12.2L15.2 14" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="8.6" stroke="#fff" stroke-width="2.4"/>
+            <path d="M12 7.4V12.3L15.3 14.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span>Lịch sử</span>
       </button>
 
       <button class="dock-item" id="btnSettings" type="button" aria-label="Cài đặt">
         <span class="dock-icon icon-settings">
           <span class="update-dot" id="updateBadgeDot"></span>
           <svg viewBox="0 0 40 40" fill="none">
-            <defs>
-              <linearGradient id="gearMetal" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#6b6c73"/>
-                <stop offset="100%" stop-color="#3b3c42"/>
-              </linearGradient>
-            </defs>
-            <path d="M31.75,16.73 L35.33,17.74 L35.33,22.26 L31.75,23.27 L30.62,26.00 L32.44,29.25 L29.25,32.44 L26.00,30.62 L23.27,31.75 L22.26,35.33 L17.74,35.33 L16.73,31.75 L14.00,30.62 L10.75,32.44 L7.56,29.25 L9.38,26.00 L8.25,23.27 L4.67,22.26 L4.67,17.74 L8.25,16.73 L9.38,14.00 L7.56,10.75 L10.75,7.56 L14.00,9.38 L16.73,8.25 L17.74,4.67 L22.26,4.67 L23.27,8.25 L26.00,9.38 L29.25,7.56 L32.44,10.75 L30.62,14.00 Z" fill="url(#gearMetal)" stroke="url(#gearMetal)" stroke-width="2.2" stroke-linejoin="round"/>
-            <circle cx="20" cy="20" r="8.6" fill="#c9cacf"/>
-            <circle cx="20" cy="20" r="5.6" fill="url(#gearMetal)"/>
-            <circle cx="20" cy="20" r="2.4" fill="#c9cacf"/>
+            <path d="M32.14,16.63 L35.83,17.67 L35.83,22.33 L32.14,23.37 L30.97,26.20 L32.84,29.55 L29.55,32.84 L26.20,30.97 L23.37,32.14 L22.33,35.83 L17.67,35.83 L16.63,32.14 L13.80,30.97 L10.45,32.84 L7.16,29.55 L9.03,26.20 L7.86,23.37 L4.17,22.33 L4.17,17.67 L7.86,16.63 L9.03,13.80 L7.16,10.45 L10.45,7.16 L13.80,9.03 L16.63,7.86 L17.67,4.17 L22.33,4.17 L23.37,7.86 L26.20,9.03 L29.55,7.16 L32.84,10.45 L30.97,13.80 Z M25.4,20 a5.4,5.4 0 1,0 -10.8,0 a5.4,5.4 0 1,0 10.8,0 Z" fill="#fff" fill-rule="evenodd" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span>Cài đặt</span>
       </button>
     </nav>
 
     <!-- 4. Interactive Hexagonal Fortune Box & 8 Separate SVG Paddle Fortune Cards -->
     <main class="fortune-stage" id="fortuneTrigger" role="button" tabindex="0" aria-label="Chạm vào hộp quẻ để gieo quẻ đầu năm">
       <div class="cylinder-assembly" id="cylinderAssembly">
+        <!-- Shake light effects -->
+        <div class="shake-glow"></div>
+        <span class="spark" style="left: 38px; top: 70px; --d: 0s"></span>
+        <span class="spark" style="left: 190px; top: 60px; --d: 0.15s; width: 12px; height: 12px"></span>
+        <span class="spark" style="left: 80px; top: 18px; --d: 0.3s; width: 20px; height: 20px"></span>
+        <span class="spark" style="left: 150px; top: 30px; --d: 0.42s"></span>
+        <span class="spark" style="left: 20px; top: 150px; --d: 0.22s; width: 11px; height: 11px"></span>
+        <span class="spark" style="left: 205px; top: 140px; --d: 0.08s; width: 13px; height: 13px"></span>
+        <div class="shake-shine"></div>
+
         <!-- Winner Radial Aura SVG -->
         <svg class="winner-aura" id="winnerAura" viewBox="0 0 160 160" fill="none">
           <defs>
@@ -1203,6 +1350,12 @@
         <div class="modal-body">
           <!-- VIEW A: Main Settings Menu -->
           <div id="settingsMainView">
+            <div class="settings-tabs" role="tablist">
+              <button class="settings-tab active" type="button" data-tab="audio" role="tab">Âm thanh</button>
+              <button class="settings-tab" type="button" data-tab="fortune" role="tab">Quẻ &amp; Tỉ lệ</button>
+              <button class="settings-tab" type="button" data-tab="system" role="tab">Hệ thống</button>
+            </div>
+            <div class="tab-panel active" data-tab="audio">
             <div class="setting-section">
               <div class="setting-section-title">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -1247,6 +1400,52 @@
               </div>
             </div>
 
+
+            <!-- Music source picker (default track / YouTube) -->
+            <div class="setting-section">
+              <div class="setting-section-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="6" width="18" height="12" rx="3.5" stroke="#960B0B" stroke-width="2.2"/>
+                  <path d="M10.5 9.6L14.8 12L10.5 14.4Z" fill="#960B0B"/>
+                </svg>
+                <span>Chọn Nhạc Nền</span>
+              </div>
+
+              <label class="src-row">
+                <input type="radio" name="bgmSource" value="default" checked />
+                <span>Nhạc Tết mặc định <small>(có sẵn, chạy offline)</small></span>
+              </label>
+              <label class="src-row">
+                <input type="radio" name="bgmSource" value="youtube" />
+                <span>Nhạc từ YouTube <small id="ytSelCount">(chưa chọn bài)</small></span>
+              </label>
+
+              <div class="yt-row">
+                <input type="search" id="ytQuery" value="nhạc Tết không lời" placeholder="Tìm nhạc Tết trên YouTube" />
+                <button class="yt-btn" id="btnYtSearch" type="button">Tìm</button>
+              </div>
+              <div class="yt-status" id="ytStatus"></div>
+              <div class="yt-list" id="ytResults"></div>
+
+              <div class="yt-subtitle">Danh sách đã chọn</div>
+              <div class="yt-list" id="ytSelected"></div>
+
+              <div class="yt-row">
+                <input type="text" id="ytLink" placeholder="Hoặc dán link YouTube vào đây" />
+                <button class="yt-btn" id="btnYtAddLink" type="button">Thêm</button>
+              </div>
+
+              <details class="yt-key" id="ytKeyBox">
+                <summary>Khóa API YouTube (cần để tìm kiếm)</summary>
+                <div class="yt-row">
+                  <input type="password" id="ytApiKey" placeholder="Dán YouTube Data API v3 key" autocomplete="off" />
+                  <button class="yt-btn" id="btnYtSaveKey" type="button">Lưu</button>
+                </div>
+                <div class="setting-sub">Tạo khóa miễn phí tại Google Cloud (bật YouTube Data API v3). Khóa chỉ lưu trên máy này. Nên giới hạn khóa theo tên miền GitHub Pages của bạn.</div>
+              </details>
+            </div>
+            </div>
+            <div class="tab-panel" data-tab="fortune">
             <!-- Separate Menu for Fortune Contents & Probabilities (Passcode Protected) -->
             <div class="setting-section">
               <div class="setting-section-title">
@@ -1275,8 +1474,10 @@
               </button>
             </div>
 
+            </div>
+            <div class="tab-panel" data-tab="system">
             <!-- Offline & Auto Version Check Section -->
-            <div class="setting-section" style="margin-bottom: 0;">
+            <div class="setting-section">
               <div class="setting-section-title">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                   <path d="M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C14.8 4 17.26 5.44 18.68 7.62" stroke="#960B0B" stroke-width="2.2" stroke-linecap="round"/>
@@ -1287,7 +1488,7 @@
 
               <div class="setting-row">
                 <div>
-                  <div class="setting-label" id="versionDisplayLabel">Phiên bản hiện tại: v1.2.0</div>
+                  <div class="setting-label" id="versionDisplayLabel">Phiên bản hiện tại: v1.3.0</div>
                   <div class="setting-sub" id="updateStatusText">Sẵn sàng hoạt động Offline</div>
                 </div>
               </div>
@@ -1300,6 +1501,7 @@
                 <span>Kiểm Tra & Cập Nhật Phiên Bản Mới</span>
               </button>
             </div>
+          </div>
           </div>
 
           <!-- VIEW B: Passcode Gate (1234) -->
@@ -1367,11 +1569,14 @@
     <div class="toast-banner" id="toastBanner"></div>
   </div>
 
+  <!-- YouTube player host (audio only use, kept off-screen) -->
+  <div style="position:fixed;left:-9999px;top:0;width:200px;height:200px;overflow:hidden" aria-hidden="true"><div id="ytHost"></div></div>
+
   <script>
     (function () {
       'use strict';
 
-      const APP_VERSION = '1.2.0';
+      const APP_VERSION = '1.3.0';
       const ADMIN_PASSCODE = '1234';
       const STORAGE_KEYS = {
         FORTUNES: 'hai_que_fortunes_v1',
@@ -1633,9 +1838,11 @@
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (AudioContextClass) {
             audioCtx = new AudioContextClass();
+            // iOS: make Web Audio play even when the silent switch is on
+            try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
           }
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
+        if (audioCtx && audioCtx.state !== 'running' && audioCtx.state !== 'closed' && !document.hidden) {
           audioCtx.resume().catch(() => {});
         }
         return audioCtx;
@@ -1750,9 +1957,8 @@
         }
       }
 
-      function startBgm() {
+      function startLocalBgm() {
         ensureAudioContext();
-        updateMusicButtonsUI();
         if (!prefs.bgm || !audioCtx) return;
 
         if (bgmLoadState === 'ready') {
@@ -1761,27 +1967,314 @@
           if (!isBgmPlaying) scheduleNextBgmNote();
         } else if (bgmLoadState === 'idle') {
           loadBgmBuffer().then(() => {
-            if (prefs.bgm && !isBgmPlaying) startBgm();
+            if (prefs.bgm) startBgm();
           });
         }
       }
 
-      function stopBgm() {
+      function stopLocalBgm() {
         isBgmPlaying = false;
         clearTimeout(bgmTimer);
         stopBgmBuffer();
+      }
+
+      // =========================================================================
+      // BGM CONTROLLER: default track (bgm.mp3) or YouTube playlist ticked by the user.
+      // startBgm() is idempotent and is called on load, on every user gesture and on toggles.
+      // =========================================================================
+      const YT_STORAGE = 'hai_que_yt_v1';
+      const YT_VOLUME = 60;
+      let ytState = { apiKey: '', source: 'default', playlist: [] };
+      try {
+        const raw = JSON.parse(localStorage.getItem(YT_STORAGE) || 'null');
+        if (raw && typeof raw === 'object') {
+          ytState.apiKey = String(raw.apiKey || '');
+          ytState.source = raw.source === 'youtube' ? 'youtube' : 'default';
+          ytState.playlist = Array.isArray(raw.playlist) ? raw.playlist.filter((t) => t && /^[\w-]{11}$/.test(t.id)) : [];
+        }
+      } catch (e) {}
+      function saveYtState() {
+        try { localStorage.setItem(YT_STORAGE, JSON.stringify(ytState)); } catch (e) {}
+      }
+
+      let ytPlayer = null;
+      let ytReady = false;
+      let ytApiLoading = false;
+      let ytWantPlay = false;
+      let ytBroken = false;
+      let ytErrorCount = 0;
+      let ytLoadedKey = '';
+      const ytApiCallbacks = [];
+
+      function ytModeActive() {
+        return ytState.source === 'youtube' && ytState.playlist.length > 0 && !ytBroken && navigator.onLine;
+      }
+
+      function loadYtApi(cb) {
+        if (window.YT && window.YT.Player) { cb(); return; }
+        ytApiCallbacks.push(cb);
+        if (ytApiLoading) return;
+        ytApiLoading = true;
+        window.onYouTubeIframeAPIReady = () => {
+          ytApiCallbacks.splice(0).forEach((fn) => fn());
+        };
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.onerror = () => {
+          ytApiLoading = false;
+          ytBroken = true;
+          showToast('Không tải được YouTube, dùng nhạc mặc định');
+          startBgm();
+        };
+        document.head.appendChild(tag);
+      }
+
+      function createYtPlayer() {
+        if (ytPlayer) return;
+        const vars = { playsinline: 1, controls: 0, disablekb: 1, rel: 0, modestbranding: 1 };
+        if (location.protocol.indexOf('http') === 0) vars.origin = location.origin;
+        ytPlayer = new window.YT.Player('ytHost', {
+          width: 200,
+          height: 200,
+          playerVars: vars,
+          events: {
+            onReady: () => {
+              ytReady = true;
+              if (ytWantPlay && prefs.bgm) startBgm();
+            },
+            onError: () => {
+              ytErrorCount++;
+              if (ytErrorCount >= ytState.playlist.length) {
+                ytBroken = true;
+                showToast('Các bài đã chọn không phát được, dùng nhạc mặc định');
+                startBgm();
+              } else {
+                try { ytPlayer.nextVideo(); } catch (e) {}
+              }
+            },
+            onStateChange: (ev) => {
+              if (ev.data === 1) ytErrorCount = 0;
+            }
+          }
+        });
+      }
+
+      function ytEnsurePlaying() {
+        ytWantPlay = true;
+        if (!ytPlayer) { loadYtApi(createYtPlayer); return; }
+        if (!ytReady) return;
+        try {
+          const ids = ytState.playlist.map((t) => t.id);
+          const key = ids.join(',');
+          if (ytLoadedKey !== key) {
+            ytLoadedKey = key;
+            ytErrorCount = 0;
+            ytPlayer.loadPlaylist(ids, 0, 0);
+            ytPlayer.setLoop(true);
+            ytPlayer.setVolume(YT_VOLUME);
+            return;
+          }
+          const st = ytPlayer.getPlayerState();
+          if (st !== 1 && st !== 3) ytPlayer.playVideo();
+        } catch (e) {}
+      }
+
+      function ytPause() {
+        if (ytPlayer && ytReady) {
+          try { ytPlayer.pauseVideo(); } catch (e) {}
+        }
+      }
+
+      function startBgm() {
+        updateMusicButtonsUI();
+        ensureAudioContext();
+        if (!prefs.bgm) return;
+        if (ytModeActive()) {
+          stopLocalBgm();
+          ytEnsurePlaying();
+        } else {
+          ytWantPlay = false;
+          ytPause();
+          startLocalBgm();
+        }
+      }
+
+      function stopBgm() {
+        ytWantPlay = false;
+        stopLocalBgm();
+        ytPause();
         updateMusicButtonsUI();
       }
 
-      // Pause all audio when the page goes to background / screen locks
+      // Pause everything when the page goes to background / the screen locks, resume when back
       document.addEventListener('visibilitychange', () => {
-        if (!audioCtx) return;
         if (document.hidden) {
-          audioCtx.suspend().catch(() => {});
-        } else if (prefs.bgm || prefs.sfx) {
-          audioCtx.resume().catch(() => {});
+          if (audioCtx) audioCtx.suspend().catch(() => {});
+          ytPause();
+        } else {
+          if (audioCtx) audioCtx.resume().catch(() => {});
+          if (prefs.bgm) startBgm();
         }
       });
+      window.addEventListener('online', () => { if (prefs.bgm) startBgm(); });
+
+      // ---------- YouTube picker UI ----------
+      const ytQuery = document.getElementById('ytQuery');
+      const btnYtSearch = document.getElementById('btnYtSearch');
+      const ytStatus = document.getElementById('ytStatus');
+      const ytResults = document.getElementById('ytResults');
+      const ytSelected = document.getElementById('ytSelected');
+      const ytSelCount = document.getElementById('ytSelCount');
+      const ytLink = document.getElementById('ytLink');
+      const btnYtAddLink = document.getElementById('btnYtAddLink');
+      const ytApiKeyInput = document.getElementById('ytApiKey');
+      const btnYtSaveKey = document.getElementById('btnYtSaveKey');
+      const ytKeyBox = document.getElementById('ytKeyBox');
+      let ytResultList = [];
+
+      function decodeEntities(str) {
+        const t = document.createElement('textarea');
+        t.innerHTML = str;
+        return t.value;
+      }
+
+      function ytInPlaylist(id) {
+        return ytState.playlist.some((t) => t.id === id);
+      }
+
+      function ytItemHtml(t, withCheck, withRemove) {
+        return `<div class="yt-item" data-id="${t.id}">
+          <img src="https://i.ytimg.com/vi/${t.id}/default.jpg" alt="" loading="lazy" />
+          <div class="yt-item-text">
+            <div class="yt-item-title">${escapeHtml(t.title)}</div>
+            <div class="yt-item-sub">${escapeHtml(t.channel || '')}</div>
+          </div>
+          ${withCheck ? `<input type="checkbox" data-id="${t.id}" ${ytInPlaylist(t.id) ? 'checked' : ''} aria-label="Chọn bài này" />` : ''}
+          ${withRemove ? `<button class="yt-remove" type="button" data-remove="${t.id}" aria-label="Bỏ bài này">×</button>` : ''}
+        </div>`;
+      }
+
+      function renderYtUi() {
+        ytApiKeyInput.value = ytState.apiKey;
+        document.querySelectorAll('input[name="bgmSource"]').forEach((r) => { r.checked = r.value === ytState.source; });
+        ytSelCount.textContent = ytState.playlist.length ? `(${ytState.playlist.length} bài đã tick)` : '(chưa chọn bài)';
+        ytSelected.innerHTML = ytState.playlist.length
+          ? ytState.playlist.map((t) => ytItemHtml(t, false, true)).join('')
+          : '<div class="yt-empty">Chưa có bài nào. Tìm kiếm và tick chọn bài bên trên.</div>';
+        ytResults.innerHTML = ytResultList.map((t) => ytItemHtml(t, true, false)).join('');
+      }
+
+      function ytPlaylistChanged() {
+        saveYtState();
+        ytBroken = false;
+        ytErrorCount = 0;
+        ytLoadedKey = '';
+        renderYtUi();
+        if (prefs.bgm) startBgm();
+      }
+
+      function ytAddTrack(t) {
+        if (!ytInPlaylist(t.id)) ytState.playlist.push({ id: t.id, title: t.title, channel: t.channel || '' });
+      }
+
+      async function ytRunSearch() {
+        const q = ytQuery.value.trim();
+        if (!q) return;
+        if (!ytState.apiKey) {
+          ytStatus.textContent = 'Cần nhập khóa API YouTube trước (mục bên dưới). Hoặc dán link bài hát.';
+          ytKeyBox.open = true;
+          return;
+        }
+        if (!navigator.onLine) { ytStatus.textContent = 'Đang offline, không tìm kiếm được.'; return; }
+        ytStatus.textContent = 'Đang tìm...';
+        btnYtSearch.disabled = true;
+        try {
+          const params = new URLSearchParams({
+            part: 'snippet', type: 'video', maxResults: '12', q,
+            videoEmbeddable: 'true', videoSyndicated: 'true', safeSearch: 'strict',
+            relevanceLanguage: 'vi', key: ytState.apiKey
+          });
+          const resp = await fetch('https://www.googleapis.com/youtube/v3/search?' + params.toString());
+          const data = await resp.json();
+          if (!resp.ok || data.error) {
+            const msg = data && data.error && data.error.message ? data.error.message : 'Lỗi ' + resp.status;
+            ytStatus.textContent = 'Không tìm được: ' + msg;
+          } else {
+            ytResultList = (data.items || []).filter((i) => i.id && i.id.videoId).map((i) => ({
+              id: i.id.videoId,
+              title: decodeEntities(i.snippet.title),
+              channel: decodeEntities(i.snippet.channelTitle || '')
+            }));
+            ytStatus.textContent = ytResultList.length ? 'Tick vào bài muốn dùng làm nhạc nền.' : 'Không có kết quả phù hợp.';
+          }
+        } catch (e) {
+          ytStatus.textContent = 'Không kết nối được YouTube. Kiểm tra mạng hoặc khóa API.';
+        }
+        btnYtSearch.disabled = false;
+        renderYtUi();
+      }
+
+      function parseYtId(text) {
+        const t = text.trim();
+        if (/^[\w-]{11}$/.test(t)) return t;
+        const m = t.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);
+        return m ? m[1] : null;
+      }
+
+      async function ytAddFromLink() {
+        const id = parseYtId(ytLink.value);
+        if (!id) { ytStatus.textContent = 'Link YouTube không hợp lệ.'; return; }
+        let title = 'Video YouTube ' + id;
+        let channel = '';
+        try {
+          const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id));
+          if (r.ok) {
+            const j = await r.json();
+            title = j.title || title;
+            channel = j.author_name || '';
+          }
+        } catch (e) {}
+        ytAddTrack({ id, title, channel });
+        ytLink.value = '';
+        ytStatus.textContent = 'Đã thêm vào danh sách.';
+        ytPlaylistChanged();
+      }
+
+      btnYtSearch.addEventListener('click', ytRunSearch);
+      ytQuery.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ytRunSearch(); } });
+      btnYtAddLink.addEventListener('click', ytAddFromLink);
+      btnYtSaveKey.addEventListener('click', () => {
+        ytState.apiKey = ytApiKeyInput.value.trim();
+        saveYtState();
+        showToast(ytState.apiKey ? 'Đã lưu khóa API' : 'Đã xóa khóa API');
+      });
+      ytResults.addEventListener('change', (e) => {
+        const cb = e.target.closest('input[type="checkbox"]');
+        if (!cb) return;
+        const id = cb.dataset.id;
+        if (cb.checked) {
+          const t = ytResultList.find((x) => x.id === id);
+          if (t) ytAddTrack(t);
+        } else {
+          ytState.playlist = ytState.playlist.filter((x) => x.id !== id);
+        }
+        ytPlaylistChanged();
+      });
+      ytSelected.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove]');
+        if (!btn) return;
+        ytState.playlist = ytState.playlist.filter((x) => x.id !== btn.dataset.remove);
+        ytPlaylistChanged();
+      });
+      document.querySelectorAll('input[name="bgmSource"]').forEach((r) => {
+        r.addEventListener('change', () => {
+          if (!r.checked) return;
+          ytState.source = r.value;
+          if (r.value === 'youtube' && !ytState.playlist.length) showToast('Hãy tìm và tick chọn ít nhất 1 bài');
+          ytPlaylistChanged();
+        });
+      });
+      renderYtUi();
 
       function updateMusicButtonsUI() {
         toggleBgm.checked = prefs.bgm;
@@ -1842,19 +2335,16 @@
         });
       }
 
-      window.addEventListener('load', () => {
-        if (prefs.bgm) {
-          startBgm();
-        }
-      });
-
-      ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+      // Autoplay is blocked until a real user gesture. iOS only accepts click / touchend / pointerup
+      // (NOT touchstart / pointerdown), so we listen to those on every gesture and (re)start the
+      // music idempotently: if it is already playing nothing happens, if it was blocked it starts now.
+      window.addEventListener('load', () => { if (prefs.bgm) startBgm(); });
+      window.addEventListener('pageshow', () => { if (prefs.bgm) startBgm(); });
+      ['pointerup', 'touchend', 'click', 'keydown'].forEach((evt) => {
         window.addEventListener(evt, () => {
-          if (prefs.bgm) {
-            ensureAudioContext();
-            if (!isBgmPlaying) startBgm();
-          }
-        }, { passive: true });
+          ensureAudioContext();
+          if (prefs.bgm) startBgm();
+        }, { passive: true, capture: true });
       });
 
       // =========================================================================
@@ -1951,7 +2441,7 @@
       }
 
       // =========================================================================
-      // 4. WEIGHTED FORTUNE SELECTION & 4-SECOND SHAKE MECHANISM
+      // 4. WEIGHTED FORTUNE SELECTION & 3-SECOND SHAKE MECHANISM
       // =========================================================================
       function pickWeightedFortune() {
         const valid = fortunes.filter((f) => Number(f.weight) > 0);
@@ -1985,7 +2475,7 @@
         isShaking = true;
 
         ensureAudioContext();
-        if (prefs.bgm && !isBgmPlaying) startBgm();
+        if (prefs.bgm) startBgm();
 
         resetStickPositions();
         cylinderAssembly.classList.add('is-shaking');
@@ -2028,7 +2518,7 @@
 
             isShaking = false;
           }, 900);
-        }, 4000);
+        }, 3000);
       }
 
       fortuneTrigger.addEventListener('click', handleShakeTube);
@@ -2094,6 +2584,16 @@
       // =========================================================================
       // 6. SETTINGS MODAL & PASSCODE (1234) PROTECTED FORTUNE EDITOR
       // =========================================================================
+      let activeSettingsTab = 'audio';
+      function setSettingsTab(name) {
+        activeSettingsTab = name;
+        document.querySelectorAll('.settings-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.dataset.tab === name));
+      }
+      document.querySelectorAll('.settings-tab').forEach((b) => {
+        b.addEventListener('click', () => setSettingsTab(b.dataset.tab));
+      });
+
       function showSettingsView(viewName) {
         settingsMainView.classList.add('hidden-view');
         settingsPasscodeView.classList.add('hidden-view');
@@ -2101,6 +2601,7 @@
 
         if (viewName === 'main') {
           settingsModalTitle.textContent = 'Cài Đặt Trò Chơi';
+          setSettingsTab(activeSettingsTab);
           settingsMainView.classList.remove('hidden-view');
         } else if (viewName === 'passcode') {
           settingsModalTitle.textContent = 'Xác Thực Mật Khẩu';
@@ -2120,6 +2621,7 @@
         toggleSfx.checked = prefs.sfx;
         toggleFireworks.checked = prefs.fireworks;
         versionDisplayLabel.textContent = `Phiên bản hiện tại: v${APP_VERSION}`;
+        renderYtUi();
         showSettingsView('main');
         settingsModal.classList.add('open');
       });
